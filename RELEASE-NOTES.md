@@ -1,3 +1,12 @@
+# 0.2.8 — BiS w Genus Insight
+
+- Pets → Genus Insight: podpowiedzi obok rollowanych statystyk, automatycznie dla aktywnej klasy i tablicy. PvE DPS, 8 klas, 5 rodzajów, 360 celów.
+- ✓ wskazuje odczytany typ statystyki zgodny z planem, ≈ dobrą alternatywę. Wartości rolla i limity statystyk oceniaj osobno. Brak zgadywanego ✓ przy niepewnym odczycie.
+- Rozróżnienie m.in. pozycji Assassina/Templara, Double Chance tylko na Special 4 i statystyk ograniczonych do jednego rodzaju przeciwników.
+- Wspólny przełącznik: Aurum → BiS sprzętu, arkan i petów. Genus uruchamia się automatycznie w jego zakładce; Ctrl dla sprzętu pozostaje.
+- Odczyt wyłącznie małych obszarów menu, asynchroniczny OCR i kontrola obrazu co 100 ms. Własne podpowiedzi leżą poza analizowanym obszarem. Zmiana rolla, zamknięcie menu i utrata aktywności gry ukrywają stare wyniki.
+- 453 testy; kontrola legalności celów, 720p–2160p, rozróżniania statystyk i brakujących wierszy. OCR, układ i kontrolę pamięci obrazu sprawdzono na zrzucie Fera/Chanter 1080p. Pełne sprawdzenie przełączeń pięciu tablic na żywo pozostaje do wykonania.
+
 # 0.2.7 — stabilna baza, CP i szacowany czas zabicia
 
 - Powrót do kodu stabilnej wersji 0.2.6. Eksperymentalny asystent bossów z 0.2.7-beta nie jest uruchamiany w tym wydaniu.

@@ -34,6 +34,13 @@ No player data or captures are uploaded by the application.
 
 ## Build
 
+**Pets → Genus Insight** shows class-specific PvE DPS targets beside the game's
+stat rows. A checkmark means the observed stat type matches the selected plan;
+an approximation mark means an alternative. Roll values and stat caps need a
+separate assessment. Toggle **Aurum → BiS sprzętu, arkan i petów**; Genus and
+Arcana are automatic, while equipment keeps its Ctrl trigger. Sources and
+limitations are in [BIS-RESEARCH.md](BIS-RESEARCH.md).
+
 On Windows x64, install the .NET 10 SDK, then run:
 
 ```powershell

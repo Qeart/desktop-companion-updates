@@ -1,0 +1,5819 @@
+{
+  "SchemaVersion": 1,
+  "ReviewedOn": "2026-11-28",
+  "Mode": "PvE DPS",
+  "Sources": [
+    "https://github.com/265ada/aion2-macros/blob/42ca0fb76d544449fe6195b0c1c34e83fdae5ae1/tools/genus_src/questlog_genus_slots.json",
+    "https://github.com/265ada/aion2-macros/blob/42ca0fb76d544449fe6195b0c1c34e83fdae5ae1/tools/genus_src/aion2timers_genus_insight_25800038.json",
+    "https://mobalytics.gg/gamebase/guides/aion-2-genus-insight",
+    "https://www.youtube.com/watch?v=nd8TsyTgU1c"
+  ],
+  "Pools": [
+    {
+      "Genus": "Cogni",
+      "Slots": [
+        {
+          "Slot": 1,
+          "Stats": [
+            "Attack Bonus",
+            "Back Attack",
+            "Boss Attack",
+            "Cogni Accuracy",
+            "Cogni Attack",
+            "Cogni Block",
+            "Cogni Critical Hit",
+            "Cogni Critical Hit Resist",
+            "Cogni Defense",
+            "Cogni Evasion",
+            "Critical Attack",
+            "Front Attack",
+            "HP",
+            "Max Attack",
+            "MP",
+            "Penetration",
+            "PvE Attack"
+          ]
+        },
+        {
+          "Slot": 2,
+          "Stats": [
+            "Back Attack Critical Hit Resist",
+            "Back Defense",
+            "Boss Defense",
+            "Cogni Accuracy",
+            "Cogni Attack",
+            "Cogni Block",
+            "Cogni Critical Hit",
+            "Cogni Critical Hit Resist",
+            "Cogni Defense",
+            "Cogni Evasion",
+            "Critical Damage Defense",
+            "Critical Hit Resist",
+            "Defense Bonus",
+            "Front Attack Critical Hit Resist",
+            "Front Defense",
+            "HP",
+            "HP increase",
+            "MP",
+            "PvE Defense"
+          ]
+        },
+        {
+          "Slot": 3,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Critical Hit",
+            "Block",
+            "Cogni Accuracy",
+            "Cogni Attack",
+            "Cogni Block",
+            "Cogni Critical Hit",
+            "Cogni Critical Hit Resist",
+            "Cogni Defense",
+            "Cogni Evasion",
+            "Critical Hit",
+            "Evasion Bonus",
+            "Front Attack Critical Hit",
+            "HP",
+            "MP",
+            "Power Shard Damage Bonus",
+            "PvE Accuracy"
+          ]
+        },
+        {
+          "Slot": 4,
+          "Stats": [
+            "Accuracy Bonus",
+            "Attack Bonus",
+            "Block",
+            "Cogni Accuracy",
+            "Cogni Attack",
+            "Cogni Block",
+            "Cogni Critical Hit",
+            "Cogni Critical Hit Resist",
+            "Cogni Damage Boost",
+            "Cogni Defense",
+            "Cogni Evasion",
+            "Critical Damage Boost",
+            "Critical Hit",
+            "Damage Boost",
+            "Endurance Penetration",
+            "Evasion Bonus",
+            "HP",
+            "MP",
+            "PvE Accuracy",
+            "PvE Attack",
+            "PvE Damage Boost",
+            "PvE Defense",
+            "PvE Evasion",
+            "Regeneration Penetration",
+            "Status Effect Chance"
+          ]
+        },
+        {
+          "Slot": 5,
+          "Stats": [
+            "Attack Bonus",
+            "Back Attack",
+            "Boss Attack",
+            "Cogni Accuracy",
+            "Cogni Attack",
+            "Cogni Block",
+            "Cogni Critical Hit",
+            "Cogni Critical Hit Resist",
+            "Cogni Defense",
+            "Cogni Evasion",
+            "Critical Attack",
+            "Front Attack",
+            "HP",
+            "Max Attack",
+            "MP",
+            "Penetration",
+            "PvE Attack"
+          ]
+        },
+        {
+          "Slot": 6,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Critical Hit",
+            "Block",
+            "Cogni Accuracy",
+            "Cogni Attack",
+            "Cogni Block",
+            "Cogni Critical Hit",
+            "Cogni Critical Hit Resist",
+            "Cogni Defense",
+            "Cogni Evasion",
+            "Critical Hit",
+            "Evasion Bonus",
+            "Front Attack Critical Hit",
+            "HP",
+            "MP",
+            "Power Shard Damage Bonus",
+            "PvE Accuracy"
+          ]
+        },
+        {
+          "Slot": 7,
+          "Stats": [
+            "Accuracy Bonus",
+            "Block",
+            "Cogni Accuracy",
+            "Cogni Attack",
+            "Cogni Block",
+            "Cogni Critical Hit",
+            "Cogni Critical Hit Resist",
+            "Cogni Damage Tolerance",
+            "Cogni Defense",
+            "Cogni Evasion",
+            "Critical Damage Tolerance",
+            "Critical Hit",
+            "Damage Tolerance",
+            "Defense Bonus",
+            "Endurance",
+            "Evasion Bonus",
+            "HP",
+            "MP",
+            "PvE Accuracy",
+            "PvE Attack",
+            "PvE Damage Tolerance",
+            "PvE Defense",
+            "PvE Evasion",
+            "Regeneration",
+            "Status Effect Resist"
+          ]
+        },
+        {
+          "Slot": 8,
+          "Stats": [
+            "Back Attack Critical Hit Resist",
+            "Back Defense",
+            "Boss Defense",
+            "Cogni Accuracy",
+            "Cogni Attack",
+            "Cogni Block",
+            "Cogni Critical Hit",
+            "Cogni Critical Hit Resist",
+            "Cogni Defense",
+            "Cogni Evasion",
+            "Critical Damage Defense",
+            "Critical Hit Resist",
+            "Defense Bonus",
+            "Front Attack Critical Hit Resist",
+            "Front Defense",
+            "HP",
+            "HP increase",
+            "MP",
+            "PvE Defense"
+          ]
+        },
+        {
+          "Slot": 9,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Critical Hit",
+            "Block",
+            "Cogni Accuracy",
+            "Cogni Attack",
+            "Cogni Block",
+            "Cogni Critical Hit",
+            "Cogni Critical Hit Resist",
+            "Cogni Defense",
+            "Cogni Evasion",
+            "Critical Hit",
+            "Evasion Bonus",
+            "Front Attack Critical Hit",
+            "HP",
+            "MP",
+            "Power Shard Damage Bonus",
+            "PvE Accuracy"
+          ]
+        }
+      ]
+    },
+    {
+      "Genus": "Fera",
+      "Slots": [
+        {
+          "Slot": 1,
+          "Stats": [
+            "Attack Bonus",
+            "Back Attack",
+            "Boss Attack",
+            "Critical Attack",
+            "Fera Accuracy",
+            "Fera Attack",
+            "Fera Block",
+            "Fera Critical Hit",
+            "Fera Critical Hit Resist",
+            "Fera Defense",
+            "Fera Evasion",
+            "Front Attack",
+            "HP",
+            "Max Attack",
+            "MP",
+            "Penetration",
+            "PvE Attack"
+          ]
+        },
+        {
+          "Slot": 2,
+          "Stats": [
+            "Back Attack Critical Hit Resist",
+            "Back Defense",
+            "Boss Defense",
+            "Critical Damage Defense",
+            "Critical Hit Resist",
+            "Defense Bonus",
+            "Fera Accuracy",
+            "Fera Attack",
+            "Fera Block",
+            "Fera Critical Hit",
+            "Fera Critical Hit Resist",
+            "Fera Defense",
+            "Fera Evasion",
+            "Front Attack Critical Hit Resist",
+            "Front Defense",
+            "HP",
+            "HP increase",
+            "MP",
+            "PvE Defense"
+          ]
+        },
+        {
+          "Slot": 3,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Critical Hit",
+            "Block",
+            "Critical Hit",
+            "Evasion Bonus",
+            "Fera Accuracy",
+            "Fera Attack",
+            "Fera Block",
+            "Fera Critical Hit",
+            "Fera Critical Hit Resist",
+            "Fera Defense",
+            "Fera Evasion",
+            "Front Attack Critical Hit",
+            "HP",
+            "MP",
+            "Power Shard Damage Bonus",
+            "PvE Accuracy"
+          ]
+        },
+        {
+          "Slot": 4,
+          "Stats": [
+            "Accuracy Bonus",
+            "Attack Bonus",
+            "Block",
+            "Critical Hit",
+            "Damage Boost",
+            "Endurance Penetration",
+            "Evasion Bonus",
+            "Fera Accuracy",
+            "Fera Attack",
+            "Fera Block",
+            "Fera Critical Hit",
+            "Fera Critical Hit Resist",
+            "Fera Damage Boost",
+            "Fera Defense",
+            "Fera Evasion",
+            "HP",
+            "MP",
+            "PvE Accuracy",
+            "PvE Attack",
+            "PvE Damage Boost",
+            "PvE Defense",
+            "PvE Evasion",
+            "Regeneration Penetration",
+            "Status Effect Chance",
+            "Weapon Damage Boost"
+          ]
+        },
+        {
+          "Slot": 5,
+          "Stats": [
+            "Attack Bonus",
+            "Back Attack",
+            "Boss Attack",
+            "Critical Attack",
+            "Fera Accuracy",
+            "Fera Attack",
+            "Fera Block",
+            "Fera Critical Hit",
+            "Fera Critical Hit Resist",
+            "Fera Defense",
+            "Fera Evasion",
+            "Front Attack",
+            "HP",
+            "Max Attack",
+            "MP",
+            "Penetration",
+            "PvE Attack"
+          ]
+        },
+        {
+          "Slot": 6,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Critical Hit",
+            "Block",
+            "Critical Hit",
+            "Evasion Bonus",
+            "Fera Accuracy",
+            "Fera Attack",
+            "Fera Block",
+            "Fera Critical Hit",
+            "Fera Critical Hit Resist",
+            "Fera Defense",
+            "Fera Evasion",
+            "Front Attack Critical Hit",
+            "HP",
+            "MP",
+            "Power Shard Damage Bonus",
+            "PvE Accuracy"
+          ]
+        },
+        {
+          "Slot": 7,
+          "Stats": [
+            "Accuracy Bonus",
+            "Block",
+            "Critical Hit",
+            "Damage Tolerance",
+            "Defense Bonus",
+            "Endurance",
+            "Evasion Bonus",
+            "Fera Accuracy",
+            "Fera Attack",
+            "Fera Block",
+            "Fera Critical Hit",
+            "Fera Critical Hit Resist",
+            "Fera Damage Tolerance",
+            "Fera Defense",
+            "Fera Evasion",
+            "HP",
+            "MP",
+            "PvE Accuracy",
+            "PvE Attack",
+            "PvE Damage Tolerance",
+            "PvE Defense",
+            "PvE Evasion",
+            "Regeneration",
+            "Status Effect Resist",
+            "Weapon Damage Tolerance"
+          ]
+        },
+        {
+          "Slot": 8,
+          "Stats": [
+            "Back Attack Critical Hit Resist",
+            "Back Defense",
+            "Boss Defense",
+            "Critical Damage Defense",
+            "Critical Hit Resist",
+            "Defense Bonus",
+            "Fera Accuracy",
+            "Fera Attack",
+            "Fera Block",
+            "Fera Critical Hit",
+            "Fera Critical Hit Resist",
+            "Fera Defense",
+            "Fera Evasion",
+            "Front Attack Critical Hit Resist",
+            "Front Defense",
+            "HP",
+            "HP increase",
+            "MP",
+            "PvE Defense"
+          ]
+        },
+        {
+          "Slot": 9,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Critical Hit",
+            "Block",
+            "Critical Hit",
+            "Evasion Bonus",
+            "Fera Accuracy",
+            "Fera Attack",
+            "Fera Block",
+            "Fera Critical Hit",
+            "Fera Critical Hit Resist",
+            "Fera Defense",
+            "Fera Evasion",
+            "Front Attack Critical Hit",
+            "HP",
+            "MP",
+            "Power Shard Damage Bonus",
+            "PvE Accuracy"
+          ]
+        }
+      ]
+    },
+    {
+      "Genus": "Natura",
+      "Slots": [
+        {
+          "Slot": 1,
+          "Stats": [
+            "Attack Bonus",
+            "Back Attack",
+            "Boss Attack",
+            "Critical Attack",
+            "Front Attack",
+            "HP",
+            "Max Attack",
+            "MP",
+            "Natura Accuracy",
+            "Natura Attack",
+            "Natura Block",
+            "Natura Critical Hit",
+            "Natura Critical Hit Resist",
+            "Natura Defense",
+            "Natura Evasion",
+            "Penetration",
+            "PvE Attack"
+          ]
+        },
+        {
+          "Slot": 2,
+          "Stats": [
+            "Back Attack Critical Hit Resist",
+            "Back Defense",
+            "Boss Defense",
+            "Critical Damage Defense",
+            "Critical Hit Resist",
+            "Defense Bonus",
+            "Front Attack Critical Hit Resist",
+            "Front Defense",
+            "HP",
+            "HP increase",
+            "MP",
+            "Natura Accuracy",
+            "Natura Attack",
+            "Natura Block",
+            "Natura Critical Hit",
+            "Natura Critical Hit Resist",
+            "Natura Defense",
+            "Natura Evasion",
+            "PvE Defense"
+          ]
+        },
+        {
+          "Slot": 3,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Critical Hit",
+            "Block",
+            "Critical Hit",
+            "Evasion Bonus",
+            "Front Attack Critical Hit",
+            "HP",
+            "MP",
+            "Natura Accuracy",
+            "Natura Attack",
+            "Natura Block",
+            "Natura Critical Hit",
+            "Natura Critical Hit Resist",
+            "Natura Defense",
+            "Natura Evasion",
+            "Power Shard Damage Bonus",
+            "PvE Accuracy"
+          ]
+        },
+        {
+          "Slot": 4,
+          "Stats": [
+            "Accuracy Bonus",
+            "Attack Bonus",
+            "Block",
+            "Critical Hit",
+            "Endurance Penetration",
+            "Evasion Bonus",
+            "HP",
+            "MP",
+            "Multi-hit Chance",
+            "Natura Accuracy",
+            "Natura Attack",
+            "Natura Block",
+            "Natura Critical Hit",
+            "Natura Critical Hit Resist",
+            "Natura Damage Boost",
+            "Natura Defense",
+            "Natura Evasion",
+            "Perfect Chance",
+            "PvE Accuracy",
+            "PvE Attack",
+            "PvE Damage Boost",
+            "PvE Defense",
+            "PvE Evasion",
+            "Regeneration Penetration",
+            "Status Effect Chance"
+          ]
+        },
+        {
+          "Slot": 5,
+          "Stats": [
+            "Attack Bonus",
+            "Back Attack",
+            "Boss Attack",
+            "Critical Attack",
+            "Front Attack",
+            "HP",
+            "Max Attack",
+            "MP",
+            "Natura Accuracy",
+            "Natura Attack",
+            "Natura Block",
+            "Natura Critical Hit",
+            "Natura Critical Hit Resist",
+            "Natura Defense",
+            "Natura Evasion",
+            "Penetration",
+            "PvE Attack"
+          ]
+        },
+        {
+          "Slot": 6,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Critical Hit",
+            "Block",
+            "Critical Hit",
+            "Evasion Bonus",
+            "Front Attack Critical Hit",
+            "HP",
+            "MP",
+            "Natura Accuracy",
+            "Natura Attack",
+            "Natura Block",
+            "Natura Critical Hit",
+            "Natura Critical Hit Resist",
+            "Natura Defense",
+            "Natura Evasion",
+            "Power Shard Damage Bonus",
+            "PvE Accuracy"
+          ]
+        },
+        {
+          "Slot": 7,
+          "Stats": [
+            "Accuracy Bonus",
+            "Block",
+            "Critical Hit",
+            "Defense Bonus",
+            "Endurance",
+            "Evasion Bonus",
+            "HP",
+            "MP",
+            "Multi-hit Resist",
+            "Natura Accuracy",
+            "Natura Attack",
+            "Natura Block",
+            "Natura Critical Hit",
+            "Natura Critical Hit Resist",
+            "Natura Damage Tolerance",
+            "Natura Defense",
+            "Natura Evasion",
+            "Perfect Resist",
+            "PvE Accuracy",
+            "PvE Attack",
+            "PvE Damage Tolerance",
+            "PvE Defense",
+            "PvE Evasion",
+            "Regeneration",
+            "Status Effect Resist"
+          ]
+        },
+        {
+          "Slot": 8,
+          "Stats": [
+            "Back Attack Critical Hit Resist",
+            "Back Defense",
+            "Boss Defense",
+            "Critical Damage Defense",
+            "Critical Hit Resist",
+            "Defense Bonus",
+            "Front Attack Critical Hit Resist",
+            "Front Defense",
+            "HP",
+            "HP increase",
+            "MP",
+            "Natura Accuracy",
+            "Natura Attack",
+            "Natura Block",
+            "Natura Critical Hit",
+            "Natura Critical Hit Resist",
+            "Natura Defense",
+            "Natura Evasion",
+            "PvE Defense"
+          ]
+        },
+        {
+          "Slot": 9,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Critical Hit",
+            "Block",
+            "Critical Hit",
+            "Evasion Bonus",
+            "Front Attack Critical Hit",
+            "HP",
+            "MP",
+            "Natura Accuracy",
+            "Natura Attack",
+            "Natura Block",
+            "Natura Critical Hit",
+            "Natura Critical Hit Resist",
+            "Natura Defense",
+            "Natura Evasion",
+            "Power Shard Damage Bonus",
+            "PvE Accuracy"
+          ]
+        }
+      ]
+    },
+    {
+      "Genus": "Varian",
+      "Slots": [
+        {
+          "Slot": 1,
+          "Stats": [
+            "Attack Bonus",
+            "Back Attack",
+            "Boss Attack",
+            "Critical Attack",
+            "Front Attack",
+            "HP",
+            "Max Attack",
+            "MP",
+            "Penetration",
+            "PvE Attack",
+            "Varian Accuracy",
+            "Varian Attack",
+            "Varian Block",
+            "Varian Critical Hit",
+            "Varian Critical Hit Resist",
+            "Varian Defense",
+            "Varian Evasion"
+          ]
+        },
+        {
+          "Slot": 2,
+          "Stats": [
+            "Back Attack Critical Hit Resist",
+            "Back Defense",
+            "Boss Defense",
+            "Critical Damage Defense",
+            "Critical Hit Resist",
+            "Defense Bonus",
+            "Front Attack Critical Hit Resist",
+            "Front Defense",
+            "HP",
+            "HP increase",
+            "MP",
+            "PvE Defense",
+            "Varian Accuracy",
+            "Varian Attack",
+            "Varian Block",
+            "Varian Critical Hit",
+            "Varian Critical Hit Resist",
+            "Varian Defense",
+            "Varian Evasion"
+          ]
+        },
+        {
+          "Slot": 3,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Critical Hit",
+            "Block",
+            "Critical Hit",
+            "Evasion Bonus",
+            "Front Attack Critical Hit",
+            "HP",
+            "MP",
+            "Power Shard Damage Bonus",
+            "PvE Accuracy",
+            "Varian Accuracy",
+            "Varian Attack",
+            "Varian Block",
+            "Varian Critical Hit",
+            "Varian Critical Hit Resist",
+            "Varian Defense",
+            "Varian Evasion"
+          ]
+        },
+        {
+          "Slot": 4,
+          "Stats": [
+            "Accuracy Bonus",
+            "Attack Bonus",
+            "Back Attack Damage Boost",
+            "Block",
+            "Critical Hit",
+            "Endurance Penetration",
+            "Evasion Bonus",
+            "Front Attack Damage Boost",
+            "HP",
+            "MP",
+            "PvE Accuracy",
+            "PvE Attack",
+            "PvE Damage Boost",
+            "PvE Defense",
+            "PvE Evasion",
+            "Regeneration Penetration",
+            "Status Effect Chance",
+            "Varian Accuracy",
+            "Varian Attack",
+            "Varian Block",
+            "Varian Critical Hit",
+            "Varian Critical Hit Resist",
+            "Varian Damage Boost",
+            "Varian Defense",
+            "Varian Evasion"
+          ]
+        },
+        {
+          "Slot": 5,
+          "Stats": [
+            "Attack Bonus",
+            "Back Attack",
+            "Boss Attack",
+            "Critical Attack",
+            "Front Attack",
+            "HP",
+            "Max Attack",
+            "MP",
+            "Penetration",
+            "PvE Attack",
+            "Varian Accuracy",
+            "Varian Attack",
+            "Varian Block",
+            "Varian Critical Hit",
+            "Varian Critical Hit Resist",
+            "Varian Defense",
+            "Varian Evasion"
+          ]
+        },
+        {
+          "Slot": 6,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Critical Hit",
+            "Block",
+            "Critical Hit",
+            "Evasion Bonus",
+            "Front Attack Critical Hit",
+            "HP",
+            "MP",
+            "Power Shard Damage Bonus",
+            "PvE Accuracy",
+            "Varian Accuracy",
+            "Varian Attack",
+            "Varian Block",
+            "Varian Critical Hit",
+            "Varian Critical Hit Resist",
+            "Varian Defense",
+            "Varian Evasion"
+          ]
+        },
+        {
+          "Slot": 7,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Damage Tolerance",
+            "Block",
+            "Critical Hit",
+            "Defense Bonus",
+            "Endurance",
+            "Evasion Bonus",
+            "Front Attack Damage Tolerance",
+            "HP",
+            "MP",
+            "PvE Accuracy",
+            "PvE Attack",
+            "PvE Damage Tolerance",
+            "PvE Defense",
+            "PvE Evasion",
+            "Regeneration",
+            "Status Effect Resist",
+            "Varian Accuracy",
+            "Varian Attack",
+            "Varian Block",
+            "Varian Critical Hit",
+            "Varian Critical Hit Resist",
+            "Varian Damage Tolerance",
+            "Varian Defense",
+            "Varian Evasion"
+          ]
+        },
+        {
+          "Slot": 8,
+          "Stats": [
+            "Back Attack Critical Hit Resist",
+            "Back Defense",
+            "Boss Defense",
+            "Critical Damage Defense",
+            "Critical Hit Resist",
+            "Defense Bonus",
+            "Front Attack Critical Hit Resist",
+            "Front Defense",
+            "HP",
+            "HP increase",
+            "MP",
+            "PvE Defense",
+            "Varian Accuracy",
+            "Varian Attack",
+            "Varian Block",
+            "Varian Critical Hit",
+            "Varian Critical Hit Resist",
+            "Varian Defense",
+            "Varian Evasion"
+          ]
+        },
+        {
+          "Slot": 9,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Critical Hit",
+            "Block",
+            "Critical Hit",
+            "Evasion Bonus",
+            "Front Attack Critical Hit",
+            "HP",
+            "MP",
+            "Power Shard Damage Bonus",
+            "PvE Accuracy",
+            "Varian Accuracy",
+            "Varian Attack",
+            "Varian Block",
+            "Varian Critical Hit",
+            "Varian Critical Hit Resist",
+            "Varian Defense",
+            "Varian Evasion"
+          ]
+        }
+      ]
+    },
+    {
+      "Genus": "Special",
+      "Slots": [
+        {
+          "Slot": 1,
+          "Stats": [
+            "Attack Bonus",
+            "Back Attack",
+            "Boss Attack",
+            "Critical Attack",
+            "Front Attack",
+            "HP",
+            "Max Attack",
+            "MP",
+            "Penetration",
+            "PvE Attack"
+          ]
+        },
+        {
+          "Slot": 2,
+          "Stats": [
+            "Back Attack Critical Hit Resist",
+            "Back Defense",
+            "Boss Defense",
+            "Critical Damage Defense",
+            "Critical Hit Resist",
+            "Defense Bonus",
+            "Front Attack Critical Hit Resist",
+            "Front Defense",
+            "HP",
+            "HP increase",
+            "MP",
+            "PvE Defense"
+          ]
+        },
+        {
+          "Slot": 3,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Critical Hit",
+            "Block",
+            "Critical Hit",
+            "Evasion Bonus",
+            "Front Attack Critical Hit",
+            "HP",
+            "MP",
+            "Power Shard Damage Bonus",
+            "PvE Accuracy"
+          ]
+        },
+        {
+          "Slot": 4,
+          "Stats": [
+            "Accuracy Bonus",
+            "Attack Bonus",
+            "Back Attack Damage Boost",
+            "Block",
+            "Critical Damage Boost",
+            "Critical Hit",
+            "Damage Boost",
+            "Double Chance",
+            "Endurance Penetration",
+            "Evasion Bonus",
+            "Front Attack Damage Boost",
+            "Status Effect Chance"
+          ]
+        },
+        {
+          "Slot": 5,
+          "Stats": [
+            "Attack Bonus",
+            "Back Attack",
+            "Boss Attack",
+            "Critical Attack",
+            "Front Attack",
+            "HP",
+            "Max Attack",
+            "MP",
+            "Penetration",
+            "PvE Attack"
+          ]
+        },
+        {
+          "Slot": 6,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Critical Hit",
+            "Block",
+            "Critical Hit",
+            "Evasion Bonus",
+            "Front Attack Critical Hit",
+            "HP",
+            "MP",
+            "Power Shard Damage Bonus",
+            "PvE Accuracy"
+          ]
+        },
+        {
+          "Slot": 7,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Damage Tolerance",
+            "Block",
+            "Critical Damage Tolerance",
+            "Critical Hit",
+            "Damage Tolerance",
+            "Defense Bonus",
+            "Double Resist",
+            "Endurance",
+            "Evasion Bonus",
+            "Front Attack Damage Tolerance",
+            "Status Effect Resist"
+          ]
+        },
+        {
+          "Slot": 8,
+          "Stats": [
+            "Back Attack Critical Hit Resist",
+            "Back Defense",
+            "Boss Defense",
+            "Critical Damage Defense",
+            "Critical Hit Resist",
+            "Defense Bonus",
+            "Front Attack Critical Hit Resist",
+            "Front Defense",
+            "HP",
+            "HP increase",
+            "MP",
+            "PvE Defense"
+          ]
+        },
+        {
+          "Slot": 9,
+          "Stats": [
+            "Accuracy Bonus",
+            "Back Attack Critical Hit",
+            "Block",
+            "Critical Hit",
+            "Evasion Bonus",
+            "Front Attack Critical Hit",
+            "HP",
+            "MP",
+            "Power Shard Damage Bonus",
+            "PvE Accuracy"
+          ]
+        }
+      ]
+    }
+  ],
+  "Classes": [
+    {
+      "Class": "Gladiator",
+      "Label": "Gladiator",
+      "Boards": [
+        {
+          "Genus": "Cogni",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Damage Boost",
+                "Critical Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Damage Tolerance",
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Fera",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Weapon Damage Boost",
+                "Damage Boost"
+              ],
+              "Note": "Weapon Damage Boost jest alternatywą zależną od wyposażenia i sumy pozostałych mnożników."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Damage Tolerance",
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Natura",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Multi-hit Chance",
+                "Perfect Chance"
+              ],
+              "Note": "Multi-hit / Perfect zależą od konkretnego buildu; profil ogólny wybiera PvE Damage Boost."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Varian",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Front Attack Damage Boost",
+                "Back Attack Damage Boost"
+              ],
+              "Note": "Front Attack Damage Boost warto rozważyć przy stałej pozycji przed celem."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Special",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "Double Chance"
+              ],
+              "Alternatives": [
+                "Damage Boost",
+                "Critical Damage Boost",
+                "Front Attack Damage Boost",
+                "Back Attack Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance",
+                "Double Resist",
+                "Critical Damage Tolerance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        }
+      ],
+      "Note": "PvE DPS. Cele typu statystyki; wartość rolla i aktualne limity trafienia/krytyka oceniaj osobno."
+    },
+    {
+      "Class": "Templar",
+      "Label": "Templar",
+      "Boards": [
+        {
+          "Genus": "Cogni",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "Front Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Front Attack przy utrzymaniu pozycji przed celem."
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Damage Boost",
+                "Critical Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "Front Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Front Attack przy utrzymaniu pozycji przed celem."
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Damage Tolerance",
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Fera",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "Front Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Front Attack przy utrzymaniu pozycji przed celem."
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Weapon Damage Boost",
+                "Damage Boost"
+              ],
+              "Note": "Weapon Damage Boost jest alternatywą zależną od wyposażenia i sumy pozostałych mnożników."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "Front Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Front Attack przy utrzymaniu pozycji przed celem."
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Damage Tolerance",
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Natura",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "Front Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Front Attack przy utrzymaniu pozycji przed celem."
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Multi-hit Chance",
+                "Perfect Chance"
+              ],
+              "Note": "Multi-hit / Perfect zależą od konkretnego buildu; profil ogólny wybiera PvE Damage Boost."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "Front Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Front Attack przy utrzymaniu pozycji przed celem."
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Varian",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "Front Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Front Attack przy utrzymaniu pozycji przed celem."
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "Front Attack Damage Boost",
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Back Attack Damage Boost"
+              ],
+              "Note": "Front Attack wymaga atakowania od przodu."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "Front Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Front Attack przy utrzymaniu pozycji przed celem."
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Special",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "Front Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Front Attack przy utrzymaniu pozycji przed celem."
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "Double Chance"
+              ],
+              "Alternatives": [
+                "Damage Boost",
+                "Critical Damage Boost",
+                "Front Attack Damage Boost",
+                "Back Attack Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "Front Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Front Attack przy utrzymaniu pozycji przed celem."
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance",
+                "Double Resist",
+                "Critical Damage Tolerance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        }
+      ],
+      "Note": "PvE DPS. Cele typu statystyki; wartość rolla i aktualne limity trafienia/krytyka oceniaj osobno."
+    },
+    {
+      "Class": "Assassin",
+      "Label": "Assassin",
+      "Boards": [
+        {
+          "Genus": "Cogni",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "Back Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Back Attack przy utrzymaniu pozycji za celem."
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Damage Boost",
+                "Critical Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "Back Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Back Attack przy utrzymaniu pozycji za celem."
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Damage Tolerance",
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Fera",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "Back Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Back Attack przy utrzymaniu pozycji za celem."
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Weapon Damage Boost",
+                "Damage Boost"
+              ],
+              "Note": "Weapon Damage Boost jest alternatywą zależną od wyposażenia i sumy pozostałych mnożników."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "Back Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Back Attack przy utrzymaniu pozycji za celem."
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Damage Tolerance",
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Natura",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "Back Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Back Attack przy utrzymaniu pozycji za celem."
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Multi-hit Chance",
+                "Perfect Chance"
+              ],
+              "Note": "Multi-hit / Perfect zależą od konkretnego buildu; profil ogólny wybiera PvE Damage Boost."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "Back Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Back Attack przy utrzymaniu pozycji za celem."
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Varian",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "Back Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Back Attack przy utrzymaniu pozycji za celem."
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "Back Attack Damage Boost",
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Front Attack Damage Boost"
+              ],
+              "Note": "Back Attack wymaga atakowania od tyłu."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "Back Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Back Attack przy utrzymaniu pozycji za celem."
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Special",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "Back Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Back Attack przy utrzymaniu pozycji za celem."
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "Double Chance"
+              ],
+              "Alternatives": [
+                "Damage Boost",
+                "Critical Damage Boost",
+                "Front Attack Damage Boost",
+                "Back Attack Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "Back Attack",
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": "Back Attack przy utrzymaniu pozycji za celem."
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance",
+                "Double Resist",
+                "Critical Damage Tolerance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        }
+      ],
+      "Note": "PvE DPS. Cele typu statystyki; wartość rolla i aktualne limity trafienia/krytyka oceniaj osobno."
+    },
+    {
+      "Class": "Ranger",
+      "Label": "Ranger",
+      "Boards": [
+        {
+          "Genus": "Cogni",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Damage Boost",
+                "Critical Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Damage Tolerance",
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Fera",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Weapon Damage Boost",
+                "Damage Boost"
+              ],
+              "Note": "Weapon Damage Boost jest alternatywą zależną od wyposażenia i sumy pozostałych mnożników."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Damage Tolerance",
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Natura",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Multi-hit Chance",
+                "Perfect Chance"
+              ],
+              "Note": "Multi-hit / Perfect zależą od konkretnego buildu; profil ogólny wybiera PvE Damage Boost."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Varian",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Front Attack Damage Boost",
+                "Back Attack Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Special",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "Double Chance"
+              ],
+              "Alternatives": [
+                "Damage Boost",
+                "Critical Damage Boost",
+                "Front Attack Damage Boost",
+                "Back Attack Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance",
+                "Double Resist",
+                "Critical Damage Tolerance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Critical Hit",
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        }
+      ],
+      "Note": "PvE DPS. Cele typu statystyki; wartość rolla i aktualne limity trafienia/krytyka oceniaj osobno."
+    },
+    {
+      "Class": "Sorcerer",
+      "Label": "Sorcerer",
+      "Boards": [
+        {
+          "Genus": "Cogni",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Damage Boost",
+                "Critical Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Damage Tolerance",
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Fera",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Weapon Damage Boost",
+                "Damage Boost"
+              ],
+              "Note": "Weapon Damage Boost jest alternatywą zależną od wyposażenia i sumy pozostałych mnożników."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Damage Tolerance",
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Natura",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Multi-hit Chance",
+                "Perfect Chance"
+              ],
+              "Note": "Multi-hit / Perfect zależą od konkretnego buildu; profil ogólny wybiera PvE Damage Boost."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Varian",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Front Attack Damage Boost",
+                "Back Attack Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Special",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "Double Chance"
+              ],
+              "Alternatives": [
+                "Damage Boost",
+                "Critical Damage Boost",
+                "Front Attack Damage Boost",
+                "Back Attack Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance",
+                "Double Resist",
+                "Critical Damage Tolerance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        }
+      ],
+      "Note": "PvE DPS. Cele typu statystyki; wartość rolla i aktualne limity trafienia/krytyka oceniaj osobno."
+    },
+    {
+      "Class": "Elementalist",
+      "Label": "Spiritmaster",
+      "Boards": [
+        {
+          "Genus": "Cogni",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Damage Boost",
+                "Critical Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Damage Tolerance",
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Fera",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Weapon Damage Boost",
+                "Damage Boost"
+              ],
+              "Note": "Weapon Damage Boost jest alternatywą zależną od wyposażenia i sumy pozostałych mnożników."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Damage Tolerance",
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Natura",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Multi-hit Chance",
+                "Perfect Chance"
+              ],
+              "Note": "Multi-hit / Perfect zależą od konkretnego buildu; profil ogólny wybiera PvE Damage Boost."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Varian",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Front Attack Damage Boost",
+                "Back Attack Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Special",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "Double Chance"
+              ],
+              "Alternatives": [
+                "Damage Boost",
+                "Critical Damage Boost",
+                "Front Attack Damage Boost",
+                "Back Attack Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance",
+                "Double Resist",
+                "Critical Damage Tolerance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        }
+      ],
+      "Note": "PvE DPS. Cele typu statystyki; wartość rolla i aktualne limity trafienia/krytyka oceniaj osobno."
+    },
+    {
+      "Class": "Cleric",
+      "Label": "Cleric",
+      "Boards": [
+        {
+          "Genus": "Cogni",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Damage Boost",
+                "Critical Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Damage Tolerance",
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Fera",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Weapon Damage Boost",
+                "Damage Boost"
+              ],
+              "Note": "Weapon Damage Boost jest alternatywą zależną od wyposażenia i sumy pozostałych mnożników."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Damage Tolerance",
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Natura",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Multi-hit Chance",
+                "Perfect Chance"
+              ],
+              "Note": "Multi-hit / Perfect zależą od konkretnego buildu; profil ogólny wybiera PvE Damage Boost."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Varian",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Front Attack Damage Boost",
+                "Back Attack Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Special",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "Double Chance"
+              ],
+              "Alternatives": [
+                "Damage Boost",
+                "Critical Damage Boost",
+                "Front Attack Damage Boost",
+                "Back Attack Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance",
+                "Double Resist",
+                "Critical Damage Tolerance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        }
+      ],
+      "Note": "PvE DPS. Cele typu statystyki; wartość rolla i aktualne limity trafienia/krytyka oceniaj osobno."
+    },
+    {
+      "Class": "Chanter",
+      "Label": "Chanter",
+      "Boards": [
+        {
+          "Genus": "Cogni",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Damage Boost",
+                "Critical Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Damage Tolerance",
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Fera",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Weapon Damage Boost",
+                "Damage Boost"
+              ],
+              "Note": "Weapon Damage Boost jest alternatywą zależną od wyposażenia i sumy pozostałych mnożników."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Damage Tolerance",
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Natura",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Multi-hit Chance",
+                "Perfect Chance"
+              ],
+              "Note": "Multi-hit / Perfect zależą od konkretnego buildu; profil ogólny wybiera PvE Damage Boost."
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Varian",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "PvE Damage Boost"
+              ],
+              "Alternatives": [
+                "Front Attack Damage Boost",
+                "Back Attack Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "PvE Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        },
+        {
+          "Genus": "Special",
+          "Slots": [
+            {
+              "Slot": 1,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 2,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 3,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 4,
+              "Targets": [
+                "Double Chance"
+              ],
+              "Alternatives": [
+                "Damage Boost",
+                "Critical Damage Boost",
+                "Front Attack Damage Boost",
+                "Back Attack Damage Boost"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 5,
+              "Targets": [
+                "PvE Attack",
+                "Boss Attack"
+              ],
+              "Alternatives": [
+                "Attack Bonus",
+                "Max Attack",
+                "Critical Attack",
+                "Penetration"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 6,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            },
+            {
+              "Slot": 7,
+              "Targets": [
+                "Damage Tolerance"
+              ],
+              "Alternatives": [
+                "Endurance",
+                "Double Resist",
+                "Critical Damage Tolerance"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 8,
+              "Targets": [
+                "HP increase"
+              ],
+              "Alternatives": [
+                "HP",
+                "Defense Bonus",
+                "PvE Defense",
+                "Boss Defense"
+              ],
+              "Note": ""
+            },
+            {
+              "Slot": 9,
+              "Targets": [
+                "Critical Hit",
+                "Accuracy Bonus",
+                "PvE Accuracy"
+              ],
+              "Alternatives": [
+                "Power Shard Damage Bonus"
+              ],
+              "Note": "Trafienie według potrzeb; Critical Hit do limitu krytyka. Po domknięciu obu celów rozważ Power Shard Damage Bonus."
+            }
+          ]
+        }
+      ],
+      "Note": "PvE DPS. Cele typu statystyki; wartość rolla i aktualne limity trafienia/krytyka oceniaj osobno."
+    }
+  ]
+}

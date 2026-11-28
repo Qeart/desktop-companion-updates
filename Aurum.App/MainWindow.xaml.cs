@@ -49,6 +49,7 @@ public partial class MainWindow : Window, IDisposable
     private AurumHubWindow? _hub;
     private ItemAdviceController? _itemAdvice;
     private ArcanaAdviceController? _arcanaAdvice;
+    private GenusInsightAdviceController? _genusAdvice;
     private System.Windows.Forms.ToolStripMenuItem? _itemAdviceMenu;
     private System.Windows.Forms.ToolStripMenuItem? _cubeMenu, _petMenu, _shopMenu, _mapMenu;
     private int _savedPetVersion;
@@ -203,8 +204,8 @@ public partial class MainWindow : Window, IDisposable
             _cubeMenu = new System.Windows.Forms.ToolStripMenuItem("Hidden Cube (Ctrl+Shift+H)") { Checked = _settings.ShowHiddenCube, CheckOnClick = true };
             _cubeMenu.CheckedChanged += (_, _) => { _settings.ShowHiddenCube = _cubeMenu.Checked; _settings.Save(); _cube?.RefreshEnabled(); };
             _tray.ContextMenuStrip.Items.Add(_cubeMenu);
-            _itemAdviceMenu = new System.Windows.Forms.ToolStripMenuItem("BiS sprzętu i arkan") { Checked = _settings.ShowItemAdvice, CheckOnClick = true };
-            _itemAdviceMenu.CheckedChanged += (_, _) => { _settings.ShowItemAdvice = _itemAdviceMenu.Checked; _settings.Save(); _itemAdvice?.RefreshEnabled(); _arcanaAdvice?.RefreshEnabled(); };
+            _itemAdviceMenu = new System.Windows.Forms.ToolStripMenuItem("BiS sprzętu, arkan i petów") { Checked = _settings.ShowItemAdvice, CheckOnClick = true };
+            _itemAdviceMenu.CheckedChanged += (_, _) => { _settings.ShowItemAdvice = _itemAdviceMenu.Checked; _settings.Save(); _itemAdvice?.RefreshEnabled(); _arcanaAdvice?.RefreshEnabled(); _genusAdvice?.RefreshEnabled(); };
             _tray.ContextMenuStrip.Items.Add(_itemAdviceMenu);
             _tray.ContextMenuStrip.Items.Add("Menu Aurum (Ctrl+Shift+A)", null, (_, _) => _hub?.ToggleMenu());
             _tray.ContextMenuStrip.Items.Add("Powrót do bieżącej walki", null, (_, _) => { _selected = null; Refresh(); });
@@ -218,9 +219,10 @@ public partial class MainWindow : Window, IDisposable
             _updateTimer.Start();
             Loaded += async (_, _) => { await Task.Delay(12000); if (!_disposed && _settings.CheckUpdatesAutomatically) await _updates.Check(); };
             _cube = new HiddenCubeController(_settings, _hiddenCubes, _playerPosition.Tracking,
-                () => _petMap?.HasMapView == true || _shopPets?.HasShopView == true || _arcanaAdvice?.HasView == true);
+                () => _petMap?.HasMapView == true || _shopPets?.HasShopView == true || _arcanaAdvice?.HasView == true || _genusAdvice?.HasView == true);
             _itemAdvice = new ItemAdviceController(_settings, () => _tracker.SelfClass, () => _petMap?.HasMapView == true);
-            _arcanaAdvice = new ArcanaAdviceController(_settings, () => _tracker.SelfClass, () => _petMap?.HasMapView == true);
+            _arcanaAdvice = new ArcanaAdviceController(_settings, () => _tracker.SelfClass, () => _petMap?.HasMapView == true || _genusAdvice?.HasView == true);
+            _genusAdvice = new GenusInsightAdviceController(_settings, () => _tracker.SelfClass, () => _petMap?.HasMapView == true || _arcanaAdvice?.HasView == true);
             _hub = new AurumHubWindow(_settings, () => new HubState(IsVisible, _petMap?.HasMapView == true,
                 _settings.ShowHiddenCube, _settings.ShowPetProgress, _settings.ShowShopPetProgress, _cube.Status, _settings.ShowItemAdvice,
                 _updates?.Status.Message ?? "Sprawdź dostępną wersję", _updates?.Status.Stage is UpdateStage.Available or UpdateStage.Ready,
@@ -329,7 +331,7 @@ public partial class MainWindow : Window, IDisposable
                     PlayerPosition = _playerPosition.Snapshot(), PlayerScope = _tracker.InDungeon ? "DungeonParticipants" : "PartyOrForce", Group = _tracker.GroupState,
                     PositionTracking = _playerPosition.Diagnostics(now), CaptureDiagnostics = (_capture as PktmonCapture)?.Statistics(),
                     LocalPlayer = _identity?.State,
-                    HiddenCube = _cube?.DiagnosticState, Hub = _hub?.DiagnosticState, PetTracker = _petTracker?.DiagnosticState, ItemAdvice = _itemAdvice?.DiagnosticState, ArcanaAdvice = _arcanaAdvice?.DiagnosticState
+                    HiddenCube = _cube?.DiagnosticState, Hub = _hub?.DiagnosticState, PetTracker = _petTracker?.DiagnosticState, ItemAdvice = _itemAdvice?.DiagnosticState, ArcanaAdvice = _arcanaAdvice?.DiagnosticState, GenusAdvice = _genusAdvice?.DiagnosticState
                 });
                 try { File.WriteAllText(Path.Combine(UserSettings.DataDirectory, "session-status.json"), json); }
                 catch (IOException) { }
@@ -603,7 +605,7 @@ public partial class MainWindow : Window, IDisposable
     {
         if (_disposed) return; _disposed = true;
         _updateTimer.Stop(); _updatesWindow?.Close(); _updates?.Dispose();
-        _hub?.Close(); _cube?.Dispose(); _itemAdvice?.Dispose(); _arcanaAdvice?.Dispose();
+        _hub?.Close(); _cube?.Dispose(); _itemAdvice?.Dispose(); _arcanaAdvice?.Dispose(); _genusAdvice?.Dispose();
         _petTracker?.Dispose();
         _timer.Stop(); _shopTimer.Stop(); _capture?.Dispose();
         _petMap?.Dispose();

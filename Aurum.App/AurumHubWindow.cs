@@ -96,7 +96,7 @@ internal sealed class AurumHubWindow : Window
         AddRow(body, HubCommand.Meter, "DPS / HEAL", "Licznik walki party i force", false, "M2,20 L2,12 M8,20 L8,4 M14,20 L14,9 M20,20 L20,1");
         AddRow(body, HubCommand.Map, "Mapa petów", "Występowanie i Twoja kolekcja", false, "M1,4 L7,1 L14,4 L21,1 L21,18 L14,21 L7,18 L1,21 Z M7,1 L7,18 M14,4 L14,21");
         AddRow(body, HubCommand.PetTracker, "Tracker petów", "Poniżej MAX lub własna lista", false, "M2,3 L7,3 L7,8 L2,8 Z M11,5 L22,5 M2,12 L7,12 L7,17 L2,17 Z M11,14 L22,14 M2,21 L7,21 M11,23 L22,23");
-        AddRow(body, HubCommand.ItemAdvice, "BiS sprzętu i arkan", "Sprzęt: Ctrl · Arkana: auto", true, "M12,1 L21,5 L21,13 C21,18 17,22 12,25 C7,22 3,18 3,13 L3,5 Z M7,12 L11,16 L17,8");
+        AddRow(body, HubCommand.ItemAdvice, "BiS sprzętu, arkan i petów", "Sprzęt: Ctrl · Arkana / Genus: auto", true, "M12,1 L21,5 L21,13 C21,18 17,22 12,25 C7,22 3,18 3,13 L3,5 Z M7,12 L11,16 L17,8");
         AddRow(body, HubCommand.Cube, "Hidden Cube", "Złoty kompas do skrzynki", true, "M11,1 L21,7 L21,18 L11,24 L1,18 L1,7 Z M1,7 L11,13 L21,7 M11,13 L11,24");
         AddRow(body, HubCommand.Souls, "Zdobywane dusze", "Postęp po podniesieniu soula", true, "M12,1 C17,6 22,9 22,14 C22,20 18,24 12,24 C6,24 2,20 2,14 C2,9 7,6 12,1 Z M12,8 L12,19 M7,14 L17,14");
         AddRow(body, HubCommand.Shop, "Cloud Market", "Liczniki na kartach petów", true, "M3,8 L21,8 L22,24 L2,24 Z M8,9 L8,4 C8,-1 16,-1 16,4 L16,9");

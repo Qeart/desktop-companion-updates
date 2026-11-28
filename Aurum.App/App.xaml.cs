@@ -20,6 +20,8 @@ public partial class App : System.Windows.Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        if (e.Args is ["--render-genus-insight", var genusImage, var genusDirectory])
+        { _ = RenderGenusInsight(genusImage, genusDirectory); return; }
         if (e.Args is ["--render-brand", var brandDirectory])
         { AurumBrand.Generate(brandDirectory); Shutdown(); return; }
         if (e.Args is ["--render-pet-tracker", var trackerDirectory])
@@ -337,6 +339,21 @@ public partial class App : System.Windows.Application
         _stopSignal?.Dispose();
         _single?.Dispose();
         base.OnExit(e);
+    }
+    private async Task RenderGenusInsight(string image, string directory)
+    {
+        Directory.CreateDirectory(directory);
+        try {
+            var catalog = AionMeter.Core.Pets.GenusInsightCatalog.Load(Path.Combine(AppContext.BaseDirectory, "data", "genus-insight-advice.json"));
+            using var reader = new GenusInsightScreenReader(catalog); var panel = await reader.CheckFile(image);
+            var advice = panel == null ? null : catalog.For(GameClass.Chanter, panel);
+            var output = Path.Combine(directory, "genus-chanter.png");
+            if (panel != null && advice != null) { var window = new GenusInsightAdviceWindow(); window.RenderPreview(panel, advice, image, output); window.Close(); }
+            File.WriteAllText(Path.Combine(directory, "check.json"), JsonSerializer.Serialize(new { CatalogError = catalog.Error, Panel = panel, Advice = advice, Rows = reader.LastRows,
+                Cache = reader.CheckCache(image), OwnOverlayCache = File.Exists(output) ? reader.CheckCache(output) : null, Reader = reader.DiagnosticState }, new JsonSerializerOptions { WriteIndented = true }));
+        }
+        catch (Exception e) { File.WriteAllText(Path.Combine(directory, "error.txt"), e.ToString()); }
+        finally { Shutdown(); }
     }
 }
 

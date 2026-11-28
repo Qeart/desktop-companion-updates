@@ -109,3 +109,39 @@ z ośmiu klas w grze. Ten etap pozostaje do sprawdzenia na odpowiednich postacia
 `catalogue-layout.json`, bez uruchamiania przechwytywania gry. Kontrola obejmuje
 wysokości wszystkich paneli oraz zmieszczenie arkan poniżej kotwicy 670 px
 przy rozdzielczości 1080p. Nie jest to pomiar OCR na tych postaciach.
+
+## Genus Insight — 2026-11-28
+
+Plik `data/genus-insight-advice.json` zawiera 40 osobnych planów klas/tablic i 360
+pozycji dla PvE DPS. Priorytety są planem ogólnym, bez odczytu pełnych statystyk
+postaci. ✓ oznacza rozpoznany docelowy typ, a ≈ alternatywę. Nie jest to ocena
+wartości liczbowej, osiągnięcia limitu krytyka/trafienia ani porównanie pełnego
+ekwipunku. Nie wyprowadzamy limitu krytyka użytkownika ze średniej innych graczy.
+
+Pule Global porównano między dwoma publicznymi snapshotami klienta 25800038,
+przechowywanymi w [aion2-macros, commit 42ca0fb](https://github.com/265ada/aion2-macros/tree/42ca0fb76d544449fe6195b0c1c34e83fdae5ae1/tools/genus_src).
+Własne porównanie wszystkich 45 slotów dało zgodność stat ID, grade, min/max
+i wagi losowania. Używamy faktów o dostępności statystyk; nie przenosimy kodu ani
+modelu wartości tego projektu. Snapshot jest starszy od daty przeglądu i nie
+stanowi odczytu bieżącego klienta. Nazwy z otrzymanego ekranu Fera są zgodne z pulą.
+
+Priorytety oparto na [przewodniku Global](https://mobalytics.gg/gamebase/guides/aion-2-genus-insight)
+oraz [wyjaśnieniach Grobsa](https://www.youtube.com/watch?v=nd8TsyTgU1c).
+Źródła różnią się przy skalowaniu Attack Bonus/Max Attack i przy slotach 3/6/9.
+Profil zachowuje te typy jako alternatywy zamiast uznawać dobry roll za błąd.
+Cele 1/5 obejmują PvE/Boss Attack i pozycję dla Assassina/Templara; 2/8 HP increase;
+3/6/9 trafienie/krytyk według klasy, z uwagą o limitach. Special 4 to Double Chance,
+pozostałe 4 domyślnie PvE Damage Boost, Varian uwzględnia pozycję; 7 to tolerancja
+odpowiednia dla puli. Opcje zależne od buildu pozostają alternatywami.
+
+OCR nie czyta całego ekranu, tylko nagłówek i kolumnę nazw. Krótkie nieodczytane
+nazwy, np. HP, otrzymują cel według numeru odblokowanego slotu, ale bez ✓. Numery
+wynikają z geometrii i poziomu, więc pominięta linia nie przesuwa reszty. Zmiany
+również w nieodczytanych wierszach unieważniają pamięć obrazu. Podpowiedź jest po
+lewej od obszaru OCR, dostępna na zrzutach i przepuszcza kliknięcia.
+
+453 testy całego projektu obejmują nowe profile i parser. Zrzut Fera 1080p dał
+9 celów i 2 zgodne typy dla Chantera; rozpoznanie z pliku około 170 ms, bez
+uwzględnienia czasu przechwycenia i renderu. Sprawdzono zmieniony/krótki wiersz,
+zamknięty nagłówek i brak odczytu własnej nakładki. Testy wszystkich tablic i
+przełączeń postaci w rzeczywistej grze pozostają do wykonania.
