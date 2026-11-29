@@ -18,9 +18,11 @@ Ctrl+Shift+G opens the pet atlas. Hold Ctrl over an equipment tooltip for advice
 
 ## Updates and local data
 
-The ↻ button in the meter footer and **Aktualizacje** in the tray menu open the updater.
+Use **Aktualizacje** in the round Aurum menu or the tray menu to open the updater.
 The default channel is **Stabilny**. **Testowy** also considers beta releases.
-Checks run on startup and once an hour when enabled. Downloads do not restart the
+Checks run in the background one second after startup and once an hour when enabled.
+A nonmodal Aurum notice offers the new version even when Windows notification
+banners are disabled. Downloads do not restart the
 application; use **Uruchom ponownie** after combat to apply the verified package.
 Failed downloads leave the current application running. No GitHub credentials are
 bundled or required for this public repository.
@@ -31,6 +33,10 @@ by updates. Portable development copies retain their adjacent `user-data` folder
 The updates window can import data from an older `user-data` folder. Existing data
 is preserved; restart the application to load imported values.
 No player data or captures are uploaded by the application.
+
+The meter's **PARTY DPS** bar shows the tracked group's total damage per second
+over the same fight duration used for individual rows, including saved fights.
+Solo, it equals your own DPS. HEAL mode shows **PARTY HPS** alongside total healing.
 
 ## Build
 

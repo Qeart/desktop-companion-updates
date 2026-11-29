@@ -18,9 +18,16 @@
    <TextBlock x:Name="ClockLabel" Grid.Column="1" Text="00:00" FontSize="21" Foreground="{StaticResource Gold}" FontFamily="Consolas" VerticalAlignment="Center" Margin="10,0,0,0" />
   </Grid>
   <Grid Grid.Row="2" Margin="0,0,0,12">
+   <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
    <StackPanel Orientation="Horizontal"><Button x:Name="DpsButton" Content="DPS" Click="DpsClick" Margin="0,0,5,0" /><Button x:Name="HealButton" Content="✚ HEAL" Click="HealClick" /></StackPanel>
    <StackPanel Grid.Column="2" HorizontalAlignment="Right"><TextBlock x:Name="TotalLabel" Text="0" FontSize="18" FontWeight="SemiBold" TextAlignment="Right" /><TextBlock x:Name="MetricCaption" Text="OBRAŻENIA" Foreground="{StaticResource Muted}" FontSize="8" TextAlignment="Right" /></StackPanel>
+   <Border Grid.Row="1" Grid.ColumnSpan="3" Background="#191A1D" CornerRadius="6" Padding="9,6" Margin="0,9,0,0" ToolTip="Łączny wynik śledzonych uczestników walki / wspólny czas walki. Obejmuje party lub force; solo — Twój wynik. Dane z bieżącej albo wybranej zapisanej walki.">
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+     <TextBlock x:Name="GroupRateCaption" Text="PARTY DPS" Foreground="{StaticResource Muted}" FontSize="10" VerticalAlignment="Center" />
+     <TextBlock x:Name="GroupRateLabel" Grid.Column="1" Text="0 DPS" Foreground="{StaticResource Gold}" FontSize="17" FontWeight="SemiBold" TextAlignment="Right" />
+    </Grid>
+   </Border>
   </Grid>
   <Grid Grid.Row="3">
    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">

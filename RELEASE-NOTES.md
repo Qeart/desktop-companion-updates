@@ -1,3 +1,11 @@
+# 0.2.9 — aktualizacje przy starcie i łączny DPS
+
+- Sprawdzanie aktualizacji w tle sekundę po pierwszym otwarciu Aurum, następnie co godzinę. Przełącznik automatycznego sprawdzania pozostaje w menu Aktualizacje.
+- Własny, niemodalny komunikat z numerem nowej wersji i przyciskiem do aktualizacji; działa także bez banerów powiadomień Windows. Obejmuje wersję już pobraną przed uruchomieniem. Raz na wersję podczas sesji, bez przerywania walki automatycznym restartem.
+- W liczniku nowy pasek PARTY DPS: suma odczytanych obrażeń śledzonych uczestników / wspólny czas walki. Zachowane łączne obrażenia i wyniki indywidualne. Tryb HEAL pokazuje analogicznie PARTY HPS.
+- Wynik działa dla aktualnej, ostatniej i wybranej zapisanej walki; solo pokazuje własny DPS, reset zeruje pasek. Korzysta z istniejącego zakresu party/force i uczestników instancji.
+- 466 testów; sprawdzenie sumy DPS względem uczestników, wspólnego czasu, bezczynności, historii, solo i powiadomień bez duplikacji. Podgląd WPF w standardowej i minimalnej szerokości.
+
 # 0.2.8 — BiS w Genus Insight
 
 - Pets → Genus Insight: podpowiedzi obok rollowanych statystyk, automatycznie dla aktywnej klasy i tablicy. PvE DPS, 8 klas, 5 rodzajów, 360 celów.

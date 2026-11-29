@@ -21,6 +21,30 @@ public class GroupScopeTests
     private static void Heal(CombatTracker tracker, uint id, long amount = 1000, long at = 2000) => tracker.Process(new HealEvent(at, id, 100, 17010000, amount, HitFlags.None));
     private static void Party(CombatTracker tracker, params string[] members) => tracker.Process(new PartyRosterEvent(500, new[] { Member("Self") }.Concat(members.Select(n => Member(n))).ToArray(), 55));
     [Fact]
+    public void Party_dps_is_sum_of_members_over_common_combat_time_and_survives_idle_and_history()
+    {
+        var tracker = Tracker(); Name(tracker, 101, "Friend"); Name(tracker, 102, "Stranger"); Party(tracker, "Friend");
+        Hit(tracker, 100, 1000, 1000); Hit(tracker, 101, 3000, 4000); Hit(tracker, 102, 900000, 4500);
+        var snapshot = tracker.Snapshot(null, 4500)!;
+        Assert.Equal(3000, snapshot.CombatMs);
+        Assert.Equal(4000 / 3.0, snapshot.PartyDps, 6);
+        Assert.Equal(snapshot.Combatants.Sum(p => p.Dps), snapshot.PartyDps, 6);
+        Assert.Equal(snapshot.PartyDps, tracker.Snapshot(null, 5500)!.PartyDps);
+        Assert.Equal(snapshot.PartyDps, tracker.Record(null)!.Summary.PartyDps);
+        tracker.Reset(); Assert.Null(tracker.Snapshot(null, 6000));
+    }
+
+    [Fact]
+    public void Solo_party_rate_equals_own_dps_with_a_minimum_one_second_window()
+    {
+        var tracker = Tracker(); Hit(tracker, 100, 1500, 1000);
+        var snapshot = tracker.Snapshot(null, 1000)!;
+        Assert.Equal(1000, snapshot.CombatMs);
+        Assert.Equal(1500, snapshot.PartyDps);
+        Assert.Equal(Assert.Single(snapshot.Combatants).Dps, snapshot.PartyDps);
+    }
+
+    [Fact]
     public void Nearby_strangers_cannot_start_a_fight_or_add_damage_and_healing()
     {
         var tracker = Tracker(); Name(tracker, 101, "Stranger"); Hit(tracker, 101, 900000); Assert.Null(tracker.Snapshot(null, 2000));

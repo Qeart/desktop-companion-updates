@@ -74,7 +74,9 @@ public partial class MainWindow : Window, IDisposable
     private DesktopUpdates? _updates;
     private UpdatesWindow? _updatesWindow;
     private System.Windows.Forms.ToolStripMenuItem? _updateMenu;
-    private string? _notifiedVersion;
+    private readonly UpdateNoticeGate _updateNotices = new();
+    private UpdateNoticeWindow? _updateNotice;
+    private bool _startupUpdatesStarted;
     private string _captureSummary = "Czekam na połączenie z grą";
 
     public MainWindow(bool preview = false, string? captureBackend = null)
@@ -211,13 +213,14 @@ public partial class MainWindow : Window, IDisposable
             _tray.ContextMenuStrip.Items.Add("Powrót do bieżącej walki", null, (_, _) => { _selected = null; Refresh(); });
             _tray.ContextMenuStrip.Items.Add("Zamknij Aurum Meter", null, (_, _) => System.Windows.Application.Current.Shutdown());
             _tray.DoubleClick += (_, _) => ToggleVisible();
+            _tray.BalloonTipClicked += (_, _) => OpenUpdates();
             _updates = new DesktopUpdates(_settings.UpdateChannel);
             _updateMenu = new System.Windows.Forms.ToolStripMenuItem("Aktualizacje…");
             _updateMenu.Click += (_, _) => OpenUpdates(); _tray.ContextMenuStrip.Items.Insert(0, _updateMenu);
             _updates.Changed += state => Dispatcher.BeginInvoke(() => UpdateState(state));
             _updateTimer.Tick += async (_, _) => { if (_settings.CheckUpdatesAutomatically) await _updates.Check(); };
             _updateTimer.Start();
-            Loaded += async (_, _) => { await Task.Delay(12000); if (!_disposed && _settings.CheckUpdatesAutomatically) await _updates.Check(); };
+            Loaded += async (_, _) => await CheckUpdatesAtStartup();
             _cube = new HiddenCubeController(_settings, _hiddenCubes, _playerPosition.Tracking,
                 () => _petMap?.HasMapView == true || _shopPets?.HasShopView == true || _arcanaAdvice?.HasView == true || _genusAdvice?.HasView == true);
             _itemAdvice = new ItemAdviceController(_settings, () => _tracker.SelfClass, () => _petMap?.HasMapView == true);
@@ -308,6 +311,7 @@ public partial class MainWindow : Window, IDisposable
         FightState.FontSize = compact ? 9 : 10;
         ClockLabel.FontSize = compact ? 17 : 21;
         TotalLabel.FontSize = compact ? 16 : 18;
+        GroupRateLabel.FontSize = compact ? 15 : 17;
         MetricCaption.Text = _settings.HealMode ? compact ? "LECZENIE" : "ODCZYTANE LECZENIE" : "OBRAŻENIA";
         DpsButton.Padding = HealButton.Padding = compact ? new Thickness(8, 6, 8, 6) : new Thickness(12, 6, 12, 6);
     }
@@ -387,6 +391,7 @@ public partial class MainWindow : Window, IDisposable
         {
             Rows.Clear(); FightTitle.Text = "Czekam na walkę"; ClockLabel.Text = "00:00";
             TotalLabel.Text = "0"; FightState.Text = ""; FightState.Visibility = Visibility.Collapsed;
+            SetGroupRate(null, healing);
             EmptyLabel.Text = healing ? "Leczenie pojawi się podczas walki.\nPrzełącznik nie zeruje wyniku DPS." : "Dane pojawią się podczas walki.";
             if (!_preview && _capture?.Status.State == CaptureState.Capturing && _identity?.State.ActorId == null)
             {
@@ -404,6 +409,7 @@ public partial class MainWindow : Window, IDisposable
             : (snapshot.IsActive ? "● WALKA TRWA" : "OSTATNIA WALKA") + (healing ? "  · HPS = heal / czas walki" : "  · DPS = obrażenia / czas walki");
         var total = healing ? snapshot.TotalHealing : snapshot.TotalDamage;
         TotalLabel.Text = MetricRow.Compact(total);
+        SetGroupRate(snapshot, healing);
         var players = snapshot.Combatants.Where(c => !c.IsUnknownSummons && (healing ? c.Healing : c.Damage) > 0)
             .OrderByDescending(c => healing ? c.Healing : c.Damage).Take(24).ToArray();
         var best = players.Length > 0 ? healing ? players[0].Healing : players[0].Damage : 1;
@@ -412,6 +418,13 @@ public partial class MainWindow : Window, IDisposable
         for (var i = 0; i < players.Length; i++) Rows[i].Apply(players[i], i + 1, best, total, seconds, healing);
         EmptyLabel.Visibility = players.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         EmptyLabel.Text = healing ? "Brak odczytanego leczenia w tej walce." : "Brak odczytanych obrażeń.";
+    }
+
+    private void SetGroupRate(EncounterSnapshot? snapshot, bool healing)
+    {
+        var rate = snapshot == null ? 0 : healing ? snapshot.TotalHealing / Math.Max(1, snapshot.CombatMs / 1000.0) : snapshot.PartyDps;
+        GroupRateCaption.Text = healing ? "PARTY HPS" : "PARTY DPS";
+        GroupRateLabel.Text = MetricRow.Compact(rate) + (healing ? " HPS" : " DPS");
     }
 
     private void PlayerTooltipOpening(object sender, ToolTipEventArgs e)
@@ -535,6 +548,7 @@ public partial class MainWindow : Window, IDisposable
     private void OpenUpdates()
     {
         if (_updates == null) return;
+        _updateNotice?.Close();
         if (_updatesWindow == null)
         {
             _updatesWindow = new UpdatesWindow(_updates, _settings, RestartAfterUpdate);
@@ -547,12 +561,23 @@ public partial class MainWindow : Window, IDisposable
     {
         if (_disposed) return;
         if (_updateMenu != null) _updateMenu.Text = state.NewVersion == null ? "Aktualizacje…" : "Aktualizacja " + state.NewVersion + "…";
-        if (state.Stage == UpdateStage.Available && state.NewVersion != _notifiedVersion)
+        if (_updateNotices.ShouldShow(state) && _updatesWindow is null)
         {
-            _notifiedVersion = state.NewVersion;
             _tray?.ShowBalloonTip(6000, "Aurum — nowa wersja " + state.NewVersion, "Kliknij ikonę Aurum → Aktualizacje. Podmianę możesz odłożyć do końca walki.", System.Windows.Forms.ToolTipIcon.Info);
+            _updateNotice?.Close();
+            var notice = new UpdateNoticeWindow(state, OpenUpdates);
+            _updateNotice = notice;
+            notice.Closed += (_, _) => { if (ReferenceEquals(_updateNotice, notice)) _updateNotice = null; };
+            notice.Show();
         }
         _ = Task.Run(() => { try { File.WriteAllText(Path.Combine(UserSettings.DataDirectory, "update-status.json"), System.Text.Json.JsonSerializer.Serialize(state)); } catch (IOException) { } });
+    }
+    private async Task CheckUpdatesAtStartup()
+    {
+        if (_startupUpdatesStarted) return;
+        _startupUpdatesStarted = true;
+        await Task.Delay(1000);
+        if (!_disposed && _settings.CheckUpdatesAutomatically && _updates != null) await _updates.Check();
     }
     private void RestartAfterUpdate()
     {
@@ -604,7 +629,7 @@ public partial class MainWindow : Window, IDisposable
     public void Dispose()
     {
         if (_disposed) return; _disposed = true;
-        _updateTimer.Stop(); _updatesWindow?.Close(); _updates?.Dispose();
+        _updateTimer.Stop(); _updateNotice?.Close(); _updatesWindow?.Close(); _updates?.Dispose();
         _hub?.Close(); _cube?.Dispose(); _itemAdvice?.Dispose(); _arcanaAdvice?.Dispose(); _genusAdvice?.Dispose();
         _petTracker?.Dispose();
         _timer.Stop(); _shopTimer.Stop(); _capture?.Dispose();

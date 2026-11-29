@@ -48,6 +48,8 @@ public partial class App : System.Windows.Application
         {
             using var updates = new Aurum.Distribution.DesktopUpdates("stable");
             new UpdatesWindow(updates, new UserSettings(), () => { }).RenderPreview(updatesDirectory);
+            foreach (var stage in new[] { Aurum.Distribution.UpdateStage.Available, Aurum.Distribution.UpdateStage.Ready })
+                new UpdateNoticeWindow(new(stage, "", "0.2.8", "0.2.9"), () => { }).RenderPreview(updatesDirectory, stage);
             Shutdown(); return;
         }
         if (e.Args is ["--render-arcana-advice", var arcanaImage, var arcanaDirectory])

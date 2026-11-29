@@ -36,7 +36,7 @@ internal sealed class UpdatesWindow : Window
             if (!_updates.ChangeChannel(channel)) return;
             _settings.UpdateChannel = channel; _settings.Save(); await _updates.Check();
         };
-        var automatic = new CheckBox { Content = "Sprawdzaj automatycznie", IsChecked = settings.CheckUpdatesAutomatically,
+        var automatic = new CheckBox { Content = "Sprawdzaj przy starcie i co godzinę", IsChecked = settings.CheckUpdatesAutomatically,
             Foreground = Foreground, Margin = new Thickness(0, 14, 0, 0) };
         automatic.Checked += (_, _) => SaveAutomatic(true); automatic.Unchecked += (_, _) => SaveAutomatic(false); panel.Children.Add(automatic);
         _status.TextWrapping = TextWrapping.Wrap; _status.Margin = new Thickness(0, 20, 0, 0); panel.Children.Add(_status); panel.Children.Add(_progress);
