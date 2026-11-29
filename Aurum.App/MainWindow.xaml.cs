@@ -174,7 +174,8 @@ public partial class MainWindow : Window, IDisposable
             _identity.EventDecoded += _petProgress.Process;
             _identity.EventDecoded += _playerPosition.Process;
             _identity.EventDecoded += _hiddenCubes.Process;
-            _identity.EventDecoded += _dungeonEnergy.Process;
+            // Energy ownership uses authoritative self records, not temporary identities inferred for combat.
+            _capture.EventDecoded += _dungeonEnergy.Process;
             _capture.EventDecoded += _identity.Process;
             var positionPipeline = _capture switch { PktmonCapture pktmon => pktmon.Pipeline, LiveCapture live => live.Pipeline, _ => null };
             if (positionPipeline != null) { positionPipeline.Parser.Tap += _playerPosition.Raw; positionPipeline.Parser.Tap += _hiddenCubes.Raw; }

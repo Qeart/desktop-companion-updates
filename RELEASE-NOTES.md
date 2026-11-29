@@ -1,3 +1,11 @@
+# 0.2.14 — trwały stan energii między mapami
+
+- Energia jest osobnym saldem przypisanym do nazwanej postaci, potwierdzanym bezpośrednim rekordem serwera. Nie korzysta z przejściowej identyfikacji aktora używanej przez licznik walki.
+- Zmiana mapy, ID obiektu, brak numeru serwera i późniejsze uzupełnienie danych nie kasują potwierdzonego salda. Powrót poprawnej tożsamości może przywrócić widoczność zachowanego odczytu.
+- Inna postać lub inny potwierdzony serwer nie wyświetla poprzedniego salda. Nowa pełna lista zasobów zastępuje dane i czeka na własny rekord postaci, bez arbitralnego limitu czasu wczytywania.
+- Wygląd pozostaje bez zmian: ikona i liczba w lewym dolnym rogu, rozbicie po najechaniu.
+- 501 testów, w tym trzy regresje, które zawodziły na poprzednim kodzie: zmiana aktora przy nieznanym serwerze, późniejsze potwierdzenie serwera i trwałe usunięcie salda przez przejściową tożsamość. Szczegóły w ENERGY.md.
+
 # 0.2.13 — zachowanie energii podczas wczytywania
 
 - Naprawiono gubienie poprawnej energii między listą zasobów, kolejnymi powiadomieniami mapy i rozpoznaniem postaci. Lista początkowa czeka na potwierdzenie właściciela do 30 s; samo powiadomienie mapy po 2 s już jej nie kasuje.

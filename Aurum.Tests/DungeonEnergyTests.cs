@@ -21,6 +21,35 @@ public sealed class DungeonEnergyTests
         return stream.ToArray();
     }
 
+    [Fact]
+    public void Named_character_with_missing_server_keeps_energy_when_actor_changes_on_map_exit()
+    {
+        var tracker = new DungeonEnergyTracker(); tracker.Process(Self(100, "Self", 100, 0));
+        tracker.Process(new DungeonEnergyEvent(200, 30, 840));
+        tracker.Process(new LocalIdentityLostEvent(300, IsZoneChange: true));
+        tracker.Process(Self(400, "Self", 101, 0));
+        Assert.Equal(870u, tracker.Snapshot().Total);
+    }
+
+    [Fact]
+    public void Later_confirmed_server_and_new_actor_do_not_turn_the_same_name_into_another_character()
+    {
+        var tracker = new DungeonEnergyTracker(); tracker.Process(Self(100, "Self", 100, 0));
+        tracker.Process(new DungeonEnergyEvent(200, 30, 840));
+        tracker.Process(new LocalIdentityLostEvent(300, IsZoneChange: true));
+        tracker.Process(Self(400, "Self", 101, 2305));
+        Assert.Equal(870u, tracker.Snapshot().Total);
+    }
+
+    [Fact]
+    public void Transient_different_identity_cannot_permanently_delete_a_confirmed_resource()
+    {
+        var tracker = new DungeonEnergyTracker(); tracker.Process(Self());
+        tracker.Process(new DungeonEnergyEvent(200, 30, 840));
+        tracker.Process(Self(300, "Other", 101)); Assert.Null(tracker.Snapshot().Total);
+        tracker.Process(Self(400)); Assert.Equal(870u, tracker.Snapshot().Total);
+    }
+
     [Theory]
     [InlineData("010C018793031EF0060128000000", 30u, 880u)]
     [InlineData("000801879303AB0E03", 0u, 1835u)]
@@ -78,13 +107,16 @@ public sealed class DungeonEnergyTests
     }
 
     [Fact]
-    public void Parser_and_identity_pipeline_deliver_energy_without_combat_events()
+    public void Server_pipeline_delivers_energy_without_combat_identity_inference()
     {
         var tracker = new DungeonEnergyTracker(); var resolver = new LocalPlayerResolver();
-        resolver.EventDecoded += tracker.Process;
-        var parser = new PacketParser(GameData.Empty, resolver.Process) { TimeMs = 200 };
-        resolver.Process(Self());
+        void Server(GameEvent ev) { tracker.Process(ev); resolver.Process(ev); }
+        var parser = new PacketParser(GameData.Empty, Server) { TimeMs = 200 };
+        Server(Self());
         parser.Handle(Opcodes.ContentEntryUpdate, Convert.FromHexString("010C018793031EF0060128000000"));
+        Assert.Equal(910u, tracker.Snapshot().Total);
+        resolver.Process(new LocalIdentityLostEvent(300));
+        resolver.Process(Self(400, "Other", 101));
         Assert.Equal(910u, tracker.Snapshot().Total);
     }
 
@@ -109,10 +141,10 @@ public sealed class DungeonEnergyTests
     }
 
     [Fact]
-    public void Same_character_map_transition_hides_then_restores_carried_confirmed_energy()
+    public void Same_character_map_transition_retains_confirmed_energy_without_another_resource_packet()
     {
         var tracker = new DungeonEnergyTracker(); tracker.Process(Self()); tracker.Process(new DungeonEnergyEvent(200, 30, 840));
-        tracker.Process(new LocalIdentityLostEvent(300, IsZoneChange: true)); Assert.Null(tracker.Snapshot().Total);
+        tracker.Process(new LocalIdentityLostEvent(300, IsZoneChange: true)); Assert.Equal(870u, tracker.Snapshot().Total);
         tracker.Process(Self(400, actor: 101)); Assert.Equal(870u, tracker.Snapshot().Total);
     }
 
@@ -147,14 +179,15 @@ public sealed class DungeonEnergyTests
     }
 
     [Fact]
-    public void Unreadable_full_list_disconnect_and_expired_unbound_data_do_not_show_old_numbers()
+    public void Unreadable_full_list_and_disconnect_clear_data_but_loading_time_does_not_expire_a_resource_list()
     {
         var tracker = new DungeonEnergyTracker(); tracker.Process(Self()); tracker.Process(new DungeonEnergyEvent(200, 30, 840));
         tracker.Process(new DungeonEnergyEvent(300, null, null, true)); Assert.Null(tracker.Snapshot().Total);
+        tracker.Process(Self(350));
         tracker.Process(new DungeonEnergyEvent(400, 0, 0)); Assert.Equal(0u, tracker.Snapshot().Total);
         tracker.Reset(); Assert.Null(tracker.Snapshot().Total);
         tracker.Process(new DungeonEnergyEvent(500, 30, 840, true)); tracker.Process(Self(40000));
-        Assert.Null(tracker.Snapshot().Total);
+        Assert.Equal(870u, tracker.Snapshot().Total);
     }
 
     [Fact]
@@ -177,7 +210,54 @@ public sealed class DungeonEnergyTests
     public void Rebinding_the_same_character_after_identity_invalidation_preserves_confirmed_resource()
     {
         var tracker = new DungeonEnergyTracker(); tracker.Process(Self()); tracker.Process(new DungeonEnergyEvent(200, 30, 840));
-        tracker.Process(new LocalIdentityLostEvent(300)); Assert.Null(tracker.Snapshot().Total);
+        tracker.Process(new LocalIdentityLostEvent(300)); Assert.Equal(870u, tracker.Snapshot().Total);
         tracker.Process(Self(400, actor: 101)); Assert.Equal(870u, tracker.Snapshot().Total);
+    }
+
+    [Fact]
+    public void Same_name_on_a_different_confirmed_server_cannot_inherit_the_balance()
+    {
+        var tracker = new DungeonEnergyTracker(); tracker.Process(Self()); tracker.Process(new DungeonEnergyEvent(200, 30, 840));
+        tracker.Process(Self(300, server: 2308)); Assert.Null(tracker.Snapshot().Total);
+        tracker.Process(Self(400)); Assert.Equal(870u, tracker.Snapshot().Total);
+    }
+
+    [Fact]
+    public void Full_list_replaces_the_old_owners_value_and_waits_for_the_server_self_record()
+    {
+        var tracker = new DungeonEnergyTracker(); tracker.Process(Self()); tracker.Process(new DungeonEnergyEvent(200, 30, 840));
+        tracker.Process(new DungeonEnergyEvent(300, 15, 880, true)); Assert.Null(tracker.Snapshot().Total);
+        tracker.Process(Self(400, "Alt", 101, 2308)); Assert.Equal(895u, tracker.Snapshot().Total);
+        tracker.Process(Self(500)); Assert.Null(tracker.Snapshot().Total);
+    }
+
+    [Fact]
+    public void Unnamed_self_records_cannot_erase_a_named_balance_or_bind_a_new_login_list()
+    {
+        var tracker = new DungeonEnergyTracker(); tracker.Process(Self()); tracker.Process(new DungeonEnergyEvent(200, 30, 840));
+        tracker.Process(Self(300, "", 101, 0)); Assert.Equal(870u, tracker.Snapshot().Total);
+        tracker.Process(new DungeonEnergyEvent(400, 15, 880, true));
+        tracker.Process(Self(500, "", 102, 0)); Assert.Null(tracker.Snapshot().Total);
+        tracker.Process(Self(600)); Assert.Equal(895u, tracker.Snapshot().Total);
+    }
+
+    [Fact]
+    public void Repeated_map_exits_and_missing_server_metadata_do_not_expire_or_recreate_energy()
+    {
+        var tracker = new DungeonEnergyTracker(); tracker.Process(Self()); tracker.Process(new DungeonEnergyEvent(200, 30, 840));
+        for(var i = 1; i <= 20; i++) {
+            tracker.Process(new LocalIdentityLostEvent(i * 60_000, IsZoneChange: true));
+            tracker.Process(Self(i * 60_000 + 1, actor: (uint)(100 + i), server: i % 2 == 0 ? 2305 : 0));
+            Assert.Equal(870u, tracker.Snapshot().Total); Assert.Equal(200, tracker.Snapshot().Timestamp);
+        }
+    }
+
+    [Fact]
+    public void Fresh_server_delta_can_confirm_the_current_character_while_older_updates_cannot()
+    {
+        var tracker = new DungeonEnergyTracker(); tracker.Process(Self()); tracker.Process(new DungeonEnergyEvent(200, 30, 840));
+        tracker.Process(Self(300, "Alt", 101)); Assert.Null(tracker.Snapshot().Total);
+        tracker.Process(new DungeonEnergyEvent(400, 15, 880)); Assert.Equal(895u, tracker.Snapshot().Total);
+        tracker.Process(new DungeonEnergyEvent(150, 30, 840)); Assert.Equal(895u, tracker.Snapshot().Total);
     }
 }

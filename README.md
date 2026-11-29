@@ -55,8 +55,12 @@ Hover for both parts and the last server confirmation time. It uses content
 resource packets, without OCR, recharge prediction or a cross-session cache.
 An unknown resource or an unconfirmed character is shown as **—**. Starting
 Aurum after the game may require the next server resource update or one login
-to receive the initial list. A short identity transition hides the previous
-character's value. Fight history does not replace the current energy counter.
+to receive the initial list. Ownership uses server self records and the named
+character, separately from combat identity inference. Map changes and temporary
+actor ids do not erase the balance. A different named character or confirmed
+server cannot display the previous character's value; a fresh full list awaits
+its own self record. There is no loading-time expiry. Fight history does not
+replace the current energy counter. See [energy state handling](ENERGY.md).
 
 ## Build
 
