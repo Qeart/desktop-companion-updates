@@ -326,8 +326,8 @@ public partial class MainWindow : Window, IDisposable
     private void ReflowColumns()
     {
         var width = MeterScroll.ViewportWidth > 0 ? MeterScroll.ViewportWidth : Math.Max(1, Width - 12);
-        var chunks = _settings.MeterColumns && Rows.Count > 5 && width >= 380;
-        var maxAcross = Math.Max(1, (int)(width / 190));
+        var chunks = _settings.MeterColumns && Rows.Count > 5 && width >= 600;
+        var maxAcross = Math.Max(1, (int)(width / 300));
         var chunkSize = 5;
         if (chunks && MeterScroll.ViewportHeight > 0) {
             // Prefer five; use smaller ranking chunks only when that avoids a scrollbar.
@@ -341,6 +341,9 @@ public partial class MainWindow : Window, IDisposable
         var count = chunks ? (Rows.Count + chunkSize - 1) / chunkSize : 1;
         var across = chunks ? Math.Min(count, maxAcross) : 1;
         var columnWidth = Math.Floor(width / across);
+        var amountWidth = columnWidth >= 300 ? 50d : 0d;
+        if (Resources["MeterAmountWidth"] is not GridLength previousAmount || previousAmount.Value != amountWidth)
+            Resources["MeterAmountWidth"] = new GridLength(amountWidth);
         if (Resources["MeterColumnWidth"] is not double previous || Math.Abs(previous - columnWidth) >= 1)
             Resources["MeterColumnWidth"] = columnWidth;
         if (_columnRowCount == Rows.Count && _columnChunks == chunks && _columnChunkSize == chunkSize) return;
@@ -481,6 +484,8 @@ public partial class MainWindow : Window, IDisposable
         var ordered = skills.OrderByDescending(s => s.Amount).ToArray();
         var panel = new StackPanel();
         panel.Children.Add(TooltipText(player.Name + (healing ? "  · HEAL" : "  · DPS"), true));
+        if (Rows.FirstOrDefault(row => row.ActorId == id) is { } metric)
+            panel.Children.Add(TooltipText(metric.ClassAndCp));
         panel.Children.Add(new TextBlock
         {
             Text = $"{total:N0} {(healing ? "leczenia" : "obrażeń")}  ·  {MetricRow.Compact(total / seconds)} {(healing ? "HPS" : "DPS")}",

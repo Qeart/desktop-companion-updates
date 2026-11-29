@@ -1,3 +1,12 @@
+# 0.2.11 — jednoliniowy ranking
+
+- Jeden wiersz na gracza: własny symbol klasy, jasny nick, zaokrąglone CP, łączne obrażenia/leczenie, złoty DPS/HPS i udział %. Wartości mają stałe, wyrównane kolumny.
+- Delikatny pasek w kolorze klasy w tle zamiast oddzielnych kafelków. Własna postać oznaczona złotą krawędzią. Symbole ośmiu klas to współdzielone, zamrożone rysunki wektorowe Aurum.
+- Zachowane wiersze 28 px, przerwy 4 px i nagłówek 27 px. W bardzo wąskim oknie łączne obrażenia/leczenie dostępne w podpowiedzi; nick, CP, tempo i udział pozostają widoczne.
+- Czytelne kolumny rankingu mają minimum 300 px, więc dwie kolumny pojawiają się od około 612 px szerokości okna. To nadal zakresy rankingu, bez przypisywania niepotwierdzonych podgrup raidu.
+- Podpowiedzi umiejętności pokazują też pełną klasę i CP. Historia, suma drużyny, tryb HEAL, przenoszenie i reset zachowane.
+- WPF: sześć wielkości, 5–24 graczy, wyrównanie w jednej linii, brak uciętych liczb, odstępy, współdzielone ikony, zmiana szerokości, stabilność wierszy i reset. Testy silnika: 466.
+
 # 0.2.10 — kompaktowy licznik i kolumny
 
 - Cały nagłówek w jednym pasku: ikona, DPS/HEAL, nazwa walki, łączny wynik Σ …/s, czas i menu ⋮. Zajmuje 27 px z górnym odstępem i separacją: 9,65% przy minimalnej wysokości okna 280 px, mniej w wyższym oknie.

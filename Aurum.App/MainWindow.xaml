@@ -5,28 +5,35 @@
    <Setter Property="FontSize" Value="9" /><Setter Property="Padding" Value="3,0" /><Setter Property="Height" Value="18" /><Setter Property="MinWidth" Value="20" />
   </Style>
   <DataTemplate x:Key="CompactPlayerRow">
-   <Button Click="PlayerClick" Tag="{Binding ActorId}" Padding="0" Margin="0,0,0,4" Height="28" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch" ToolTip="{Binding Tip}"
+   <Button x:Name="PlayerButton" Click="PlayerClick" Tag="{Binding ActorId}" Padding="0" Margin="0,0,0,4" Height="28" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch" ToolTip="{Binding Tip}"
            ToolTipOpening="PlayerTooltipOpening" ToolTipService.InitialShowDelay="350" ToolTipService.ShowDuration="30000">
     <Button.Template><ControlTemplate TargetType="Button"><ContentPresenter /></ControlTemplate></Button.Template>
-    <Border Background="#191A1D" CornerRadius="3" Padding="5,0">
-     <Grid>
-      <Grid.ColumnDefinitions><ColumnDefinition Width="14" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-      <TextBlock Text="{Binding Rank}" Foreground="{StaticResource Muted}" FontSize="8" VerticalAlignment="Center" />
-      <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="1,0,4,1">
-       <TextBlock Text="{Binding Name}" FontSize="10" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-       <TextBlock Text="{Binding ClassAndCp}" Foreground="{StaticResource Muted}" FontSize="8" TextTrimming="CharacterEllipsis" />
-      </StackPanel>
-      <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0,1">
-       <TextBlock Text="{Binding Rate}" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource Gold}" TextAlignment="Right" />
-       <TextBlock Text="{Binding Amount}" FontSize="8" Foreground="{StaticResource Muted}" TextAlignment="Right" />
-      </StackPanel>
-      <ProgressBar Grid.Column="1" Grid.ColumnSpan="2" Value="{Binding Fill, Mode=OneWay}" Maximum="1" Height="1" VerticalAlignment="Bottom" Background="#292820" Foreground="{StaticResource Gold}" BorderThickness="0" />
+    <Grid ClipToBounds="True">
+     <Border Background="#06FFFFFF" />
+     <Rectangle Fill="{Binding Accent}" Opacity="0.13" IsHitTestVisible="False" RenderTransformOrigin="0,0">
+      <Rectangle.RenderTransform><ScaleTransform ScaleX="{Binding Fill}" /></Rectangle.RenderTransform>
+     </Rectangle>
+     <Border x:Name="RowHover" Background="#0BFFFFFF" Opacity="0" />
+     <Border x:Name="SelfMark" Width="2" HorizontalAlignment="Left" Background="{StaticResource Gold}" Visibility="Collapsed" />
+     <Grid Margin="5,0,4,0">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="12" /><ColumnDefinition Width="19" /><ColumnDefinition /><ColumnDefinition Width="34" /><ColumnDefinition Width="{DynamicResource MeterAmountWidth}" /><ColumnDefinition Width="60" /><ColumnDefinition Width="29" /></Grid.ColumnDefinitions>
+      <TextBlock Text="{Binding Rank}" Foreground="#797E83" FontSize="8" VerticalAlignment="Center" />
+      <Image Grid.Column="1" Source="{Binding ClassIcon}" Width="15" Height="15" HorizontalAlignment="Left" VerticalAlignment="Center" />
+      <TextBlock x:Name="PlayerName" Grid.Column="2" Text="{Binding Name}" Foreground="#F4F0E8" FontSize="10.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,4,0" />
+      <TextBlock Grid.Column="3" Text="{Binding CombatPowerText}" Foreground="#80A9B2" FontSize="8.5" VerticalAlignment="Center" TextAlignment="Right" Margin="0,0,4,0" />
+      <TextBlock Grid.Column="4" Text="{Binding AmountValue}" Foreground="#C1B9AB" FontSize="9.5" VerticalAlignment="Center" TextAlignment="Right" Margin="0,0,5,0" ClipToBounds="True" />
+      <TextBlock Grid.Column="5" Text="{Binding RateValue}" Foreground="{StaticResource Gold}" FontSize="10.5" FontWeight="Bold" VerticalAlignment="Center" TextAlignment="Right" Margin="0,0,3,0" />
+      <TextBlock Grid.Column="6" Text="{Binding ShareText}" Foreground="#B6AF9F" FontSize="8.5" VerticalAlignment="Center" TextAlignment="Right" />
      </Grid>
-    </Border>
+    </Grid>
    </Button>
+   <DataTemplate.Triggers>
+    <DataTrigger Binding="{Binding IsSelf}" Value="True"><Setter TargetName="SelfMark" Property="Visibility" Value="Visible" /></DataTrigger>
+    <Trigger SourceName="PlayerButton" Property="IsMouseOver" Value="True"><Setter TargetName="RowHover" Property="Opacity" Value="1" /></Trigger>
+   </DataTemplate.Triggers>
   </DataTemplate>
  </Window.Resources>
- <Border x:Name="Frame" Background="#F2111214" BorderBrush="#776047" BorderThickness="1" CornerRadius="8" Padding="5,3,5,4">
+ <Border x:Name="Frame" Background="#E0101215" BorderBrush="#776047" BorderThickness="1" CornerRadius="8" Padding="5,3,5,4">
   <Grid>
    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
    <Grid x:Name="DragArea" Height="20" Margin="0,0,0,3" Background="Transparent" Cursor="SizeAll" ToolTipService.InitialShowDelay="400"
