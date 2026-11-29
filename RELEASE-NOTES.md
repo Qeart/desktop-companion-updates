@@ -1,3 +1,9 @@
+# 0.2.13 — zachowanie energii podczas wczytywania
+
+- Naprawiono gubienie poprawnej energii między listą zasobów, kolejnymi powiadomieniami mapy i rozpoznaniem postaci. Lista początkowa czeka na potwierdzenie właściciela do 30 s; samo powiadomienie mapy po 2 s już jej nie kasuje.
+- Chwilowy brak ruchu sieciowego podczas ładowania ukrywa wartość, ale nie usuwa oczekującego odczytu. Potwierdzona energia innej postaci nadal nie jest przenoszona.
+- Diagnostyka podaje przyczynę ostatniej zmiany stanu. 493 testy, w tym odtworzenie utraty odczytu 0 + 655 przed poprawką i przejście testu po niej.
+
 # 0.2.12 — energia na dungeony
 
 - Sama ikona energii i liczba w lewym dolnym rogu DPS metera, bez etykiety: suma energii Odyle podstawowej i doładowanej. Podpowiedź pokazuje oba składniki i czas potwierdzenia przez serwer.

@@ -120,8 +120,30 @@ public sealed class DungeonEnergyTests
     public void Different_character_cannot_inherit_a_previous_characters_energy()
     {
         var tracker = new DungeonEnergyTracker(); tracker.Process(Self()); tracker.Process(new DungeonEnergyEvent(200, 30, 840, true));
+        tracker.Process(Self(300)); // Confirm whose full login list it was before switching again.
         tracker.Process(new LocalIdentityLostEvent(5000, IsZoneChange: true)); tracker.Process(Self(6000, "Alt", 101));
         Assert.Null(tracker.Snapshot().Total);
+    }
+
+    [Fact]
+    public void Login_resource_survives_a_later_map_notification_during_loading()
+    {
+        var tracker = new DungeonEnergyTracker(); tracker.Process(Self());
+        tracker.Process(new LocalIdentityLostEvent(200, IsZoneChange: true));
+        tracker.Process(new DungeonEnergyEvent(1000, 0, 655, true));
+        tracker.Process(new LocalIdentityLostEvent(4500, IsZoneChange: true));
+        tracker.Process(Self(8000)); Assert.Equal(655u, tracker.Snapshot().Total);
+    }
+
+    [Fact]
+    public void Login_resource_survives_actor_rebinding_and_is_confirmed_as_zero_plus_655()
+    {
+        var tracker = new DungeonEnergyTracker(); tracker.Process(Self());
+        tracker.Process(new LocalIdentityLostEvent(200, IsZoneChange: true));
+        tracker.Process(new DungeonEnergyEvent(1000, 0, 655, true));
+        tracker.Process(new LocalIdentityLostEvent(4500));
+        tracker.Process(Self(8000, actor: 101));
+        Assert.Equal(0u, tracker.Snapshot().Basic); Assert.Equal(655u, tracker.Snapshot().Charged);
     }
 
     [Fact]

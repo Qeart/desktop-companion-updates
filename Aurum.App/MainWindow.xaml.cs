@@ -362,7 +362,7 @@ public partial class MainWindow : Window, IDisposable
     {
         var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         _tracker.Tick(now);
-        if (!_preview && _capture?.Status.State is CaptureState.WaitingForGame or CaptureState.Stopped or CaptureState.Error)
+        if (!_preview && _capture?.Status.State is CaptureState.Stopped or CaptureState.Error)
             _dungeonEnergy.Reset();
         RefreshEnergy();
         if (!_preview)
@@ -470,6 +470,10 @@ public partial class MainWindow : Window, IDisposable
     private void RefreshEnergy()
     {
         var state = _dungeonEnergy.Snapshot();
+        // WaitingForGame also means a temporary ten-second pause in traffic during loading.
+        // Hide the footer value then, but do not erase the resource/identity hand-off.
+        if (!_preview && _capture?.Status.State != CaptureState.Capturing)
+            state = new(null, null, state.Timestamp, "AwaitingConnection");
         DungeonEnergyLabel.Text = state.Total is { } total ? total.ToString("N0") : "—";
         DungeonEnergyFooter.ToolTip = state.Total is { } value
             ? $"Energia Odyle na dungeony\nPodstawowa: {state.Basic:N0}\nDoładowana: {state.Charged:N0}\nRazem: {value:N0}\nOdczyt serwera: {DateTimeOffset.FromUnixTimeMilliseconds(state.Timestamp).ToLocalTime():HH:mm:ss}"
