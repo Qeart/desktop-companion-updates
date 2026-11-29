@@ -24,6 +24,10 @@ namespace Aurum;
 public partial class MainWindow : Window, IDisposable
 {
     public ObservableCollection<MetricRow> Rows { get; } = new();
+    public ObservableCollection<MetricColumn> Columns { get; } = new();
+    private int _columnRowCount = -1;
+    private bool _columnChunks;
+    private int _columnChunkSize;
     private readonly UserSettings _settings;
     private readonly bool _preview;
     private readonly GameData _data;
@@ -115,6 +119,9 @@ public partial class MainWindow : Window, IDisposable
             _savedNamesVersion = _tracker.CacheVersion;
         }
         InitializeComponent(); DataContext = this; MeterBrand.Source = AurumBrand.Image;
+        MeterColumnsMenu.IsChecked = _settings.MeterColumns;
+        MeterScroll.SizeChanged += (_, _) => ReflowColumns();
+        MeterScroll.ScrollChanged += (_, e) => { if (e.ViewportWidthChange != 0 || e.ViewportHeightChange != 0) ReflowColumns(); };
         _placementTimer.Tick += (_, _) => { _placementTimer.Stop(); PersistPlacement(); };
         Width = Math.Clamp(_settings.Width, MinWidth, 1000); Height = Math.Clamp(_settings.Height, MinHeight, 1000);
         Left = Math.Clamp(_settings.Left, SystemParameters.VirtualScreenLeft,
@@ -290,6 +297,17 @@ public partial class MainWindow : Window, IDisposable
     private void ResetClick(object sender, RoutedEventArgs e) { _selected = null; _tracker.Reset(); Refresh(); }
     private void DpsClick(object sender, RoutedEventArgs e) => SetMode(false);
     private void HealClick(object sender, RoutedEventArgs e) => SetMode(true);
+    private void MeterMenuClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { ContextMenu: { } menu } button) return;
+        menu.PlacementTarget = button; menu.Placement = PlacementMode.Bottom; menu.IsOpen = true;
+    }
+    private void MeterColumnsClick(object sender, RoutedEventArgs e)
+    {
+        _settings.MeterColumns = MeterColumnsMenu.IsChecked;
+        if (!_preview) _settings.Save();
+        ReflowColumns();
+    }
     private void SetMode(bool healing)
     {
         _settings.HealMode = healing;
@@ -303,17 +321,35 @@ public partial class MainWindow : Window, IDisposable
     }
     private void ApplyCompactLayout()
     {
-        var compact = Width < 330;
-        Frame.Padding = compact ? new Thickness(10, 12, 10, 10) : new Thickness(18, 14, 18, 12);
-        BrandSubtitle.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
-        Resources["RowRateFont"] = Width < 290 ? 13.0 : 16.0;
-        FightTitle.FontSize = compact ? 13 : 16;
-        FightState.FontSize = compact ? 9 : 10;
-        ClockLabel.FontSize = compact ? 17 : 21;
-        TotalLabel.FontSize = compact ? 16 : 18;
-        GroupRateLabel.FontSize = compact ? 15 : 17;
-        MetricCaption.Text = _settings.HealMode ? compact ? "LECZENIE" : "ODCZYTANE LECZENIE" : "OBRAŻENIA";
-        DpsButton.Padding = HealButton.Padding = compact ? new Thickness(8, 6, 8, 6) : new Thickness(12, 6, 12, 6);
+        ReflowColumns();
+    }
+    private void ReflowColumns()
+    {
+        var width = MeterScroll.ViewportWidth > 0 ? MeterScroll.ViewportWidth : Math.Max(1, Width - 12);
+        var chunks = _settings.MeterColumns && Rows.Count > 5 && width >= 380;
+        var maxAcross = Math.Max(1, (int)(width / 190));
+        var chunkSize = 5;
+        if (chunks && MeterScroll.ViewportHeight > 0) {
+            // Prefer five; use smaller ranking chunks only when that avoids a scrollbar.
+            for (var size = 5; size >= 1; size--) {
+                var blocks = (Rows.Count + size - 1) / size;
+                var lines = Math.Ceiling((double)blocks / Math.Min(blocks, maxAcross));
+                if (lines * (size * 32 + 15) > MeterScroll.ViewportHeight) continue;
+                chunkSize = size; break;
+            }
+        }
+        var count = chunks ? (Rows.Count + chunkSize - 1) / chunkSize : 1;
+        var across = chunks ? Math.Min(count, maxAcross) : 1;
+        var columnWidth = Math.Floor(width / across);
+        if (Resources["MeterColumnWidth"] is not double previous || Math.Abs(previous - columnWidth) >= 1)
+            Resources["MeterColumnWidth"] = columnWidth;
+        if (_columnRowCount == Rows.Count && _columnChunks == chunks && _columnChunkSize == chunkSize) return;
+        _columnRowCount = Rows.Count; _columnChunks = chunks; _columnChunkSize = chunkSize;
+        Columns.Clear();
+        if (Rows.Count == 0) return;
+        if (!chunks) Columns.Add(new(Rows.ToArray(), 1, false));
+        else for (var start = 0; start < Rows.Count; start += chunkSize)
+            Columns.Add(new(Rows.Skip(start).Take(chunkSize).ToArray(), start + 1, true));
     }
 
     private void Refresh()
@@ -390,6 +426,7 @@ public partial class MainWindow : Window, IDisposable
         if (snapshot is null)
         {
             Rows.Clear(); FightTitle.Text = "Czekam na walkę"; ClockLabel.Text = "00:00";
+            ReflowColumns();
             TotalLabel.Text = "0"; FightState.Text = ""; FightState.Visibility = Visibility.Collapsed;
             SetGroupRate(null, healing);
             EmptyLabel.Text = healing ? "Leczenie pojawi się podczas walki.\nPrzełącznik nie zeruje wyniku DPS." : "Dane pojawią się podczas walki.";
@@ -416,6 +453,7 @@ public partial class MainWindow : Window, IDisposable
         while (Rows.Count > players.Length) Rows.RemoveAt(Rows.Count - 1);
         while (Rows.Count < players.Length) Rows.Add(new MetricRow());
         for (var i = 0; i < players.Length; i++) Rows[i].Apply(players[i], i + 1, best, total, seconds, healing);
+        ReflowColumns();
         EmptyLabel.Visibility = players.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         EmptyLabel.Text = healing ? "Brak odczytanego leczenia w tej walce." : "Brak odczytanych obrażeń.";
     }
@@ -424,7 +462,7 @@ public partial class MainWindow : Window, IDisposable
     {
         var rate = snapshot == null ? 0 : healing ? snapshot.TotalHealing / Math.Max(1, snapshot.CombatMs / 1000.0) : snapshot.PartyDps;
         GroupRateCaption.Text = healing ? "PARTY HPS" : "PARTY DPS";
-        GroupRateLabel.Text = MetricRow.Compact(rate) + (healing ? " HPS" : " DPS");
+        GroupRateLabel.Text = "Σ " + MetricRow.Compact(rate) + "/s";
     }
 
     private void PlayerTooltipOpening(object sender, ToolTipEventArgs e)

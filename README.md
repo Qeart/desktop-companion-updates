@@ -34,9 +34,16 @@ The updates window can import data from an older `user-data` folder. Existing da
 is preserved; restart the application to load imported values.
 No player data or captures are uploaded by the application.
 
-The meter's **PARTY DPS** bar shows the tracked group's total damage per second
+The compact meter's **Σ …/s** header value shows the tracked group's total damage per second
 over the same fight duration used for individual rows, including saved fights.
-Solo, it equals your own DPS. HEAL mode shows **PARTY HPS** alongside total healing.
+Solo, it equals your own DPS. HEAL mode shows the group's HPS. Hover the header
+for fight totals and the boss kill estimate; **⋮** opens history, reset and layout.
+The header uses 27 px including its top inset and spacing (under 10% at the
+280 px minimum window height). Player rows use 28 px plus a 4 px gap.
+At widths of about 400 px and above, more than five players are split into ranking
+columns of up to five. Smaller chunks are used when they avoid scrolling.
+These are ranking ranges, not confirmed raid subgroups. Narrow windows retain
+a single list with scrolling when needed. The columns setting is remembered.
 
 ## Build
 

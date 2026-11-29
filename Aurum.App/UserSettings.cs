@@ -11,6 +11,7 @@ public sealed class UserSettings
     public double Width { get; set; } = 450;
     public double Height { get; set; } = 470;
     public bool HealMode { get; set; }
+    public bool MeterColumns { get; set; } = true;
     public string CaptureBackend { get; set; } = "Pktmon";
     public string UpdateChannel { get; set; } = "stable";
     public bool CheckUpdatesAutomatically { get; set; } = true;

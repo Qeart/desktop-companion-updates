@@ -1,3 +1,11 @@
+# 0.2.10 — kompaktowy licznik i kolumny
+
+- Cały nagłówek w jednym pasku: ikona, DPS/HEAL, nazwa walki, łączny wynik Σ …/s, czas i menu ⋮. Zajmuje 27 px z górnym odstępem i separacją: 9,65% przy minimalnej wysokości okna 280 px, mniej w wyższym oknie.
+- Historia, reset i układ w menu ⋮. Łączne obrażenia/leczenie, stan walki i szacunek zabicia w podpowiedzi nagłówka; pełna nazwa bossa po najechaniu na nazwę. Przeciąganie paska i podpowiedzi umiejętności zachowane.
+- Mniejsze czcionki i wiersze 28 px z przerwą 4 px między graczami. Bez dużego logo i osobnych wielowierszowych paneli nad listą.
+- Dla ponad 5 graczy w szerszym oknie: kolumny rankingu do 5 osób; automatycznie mniejsze bloki, jeśli dzięki temu wynik mieści się bez przewijania. Przełącznik w ⋮ zapamiętuje wybór. Dekoder nie potwierdza podgrup raidu, więc etykiety pokazują zakresy rankingu, nie fikcyjne grupy.
+- Pomiar rzeczywistych kontrolek WPF dla 5, 10, 12 i 24 graczy w sześciu rozmiarach. Sprawdzone widoczne wiersze, brak pominięć/duplikatów, suma DPS, HEAL, reset i stabilność kontrolek podczas odświeżania. Wąskie okno zachowuje przewijanie, jeśli cały skład nie mieści się na wysokość.
+
 # 0.2.9 — aktualizacje przy starcie i łączny DPS
 
 - Sprawdzanie aktualizacji w tle sekundę po pierwszym otwarciu Aurum, następnie co godzinę. Przełącznik automatycznego sprawdzania pozostaje w menu Aktualizacje.

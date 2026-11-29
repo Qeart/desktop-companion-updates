@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidatePattern('^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$')][string]$Version = '0.2.9',
+    [ValidatePattern('^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$')][string]$Version = '0.2.10',
     [ValidateSet('stable', 'beta')][string]$Channel = 'stable',
     [string]$OutputDirectory,
     [switch]$SkipTests
