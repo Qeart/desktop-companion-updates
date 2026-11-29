@@ -50,6 +50,14 @@ columns of up to five. Each column gets at least 300 px. Smaller chunks are used
 These are ranking ranges, not confirmed raid subgroups. Narrow windows retain
 a single list with scrolling when needed. The columns setting is remembered.
 
+The bottom-left **energy icon + number** shows local Odyle energy (basic + charged).
+Hover for both parts and the last server confirmation time. It uses content
+resource packets, without OCR, recharge prediction or a cross-session cache.
+An unknown resource or an unconfirmed character is shown as **—**. Starting
+Aurum after the game may require the next server resource update or one login
+to receive the initial list. A short identity transition hides the previous
+character's value. Fight history does not replace the current energy counter.
+
 ## Build
 
 **Pets → Genus Insight** shows class-specific PvE DPS targets beside the game's

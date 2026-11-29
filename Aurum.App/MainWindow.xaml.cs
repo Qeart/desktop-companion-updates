@@ -18,6 +18,7 @@ using AionMeter.Core.Pets;
 using AionMeter.Core.PetMaps;
 using AionMeter.Core.Cubes;
 using Aurum.Distribution;
+using AionMeter.Core.Resources;
 
 namespace Aurum;
 
@@ -32,6 +33,7 @@ public partial class MainWindow : Window, IDisposable
     private readonly bool _preview;
     private readonly GameData _data;
     private readonly CombatTracker _tracker;
+    private readonly DungeonEnergyTracker _dungeonEnergy = new();
     private readonly LocalPlayerResolver? _identity;
     private readonly KnownCharacterStore? _characters;
     private int _savedCharacterVersion;
@@ -172,6 +174,7 @@ public partial class MainWindow : Window, IDisposable
             _identity.EventDecoded += _petProgress.Process;
             _identity.EventDecoded += _playerPosition.Process;
             _identity.EventDecoded += _hiddenCubes.Process;
+            _identity.EventDecoded += _dungeonEnergy.Process;
             _capture.EventDecoded += _identity.Process;
             var positionPipeline = _capture switch { PktmonCapture pktmon => pktmon.Pipeline, LiveCapture live => live.Pipeline, _ => null };
             if (positionPipeline != null) { positionPipeline.Parser.Tap += _playerPosition.Raw; positionPipeline.Parser.Tap += _hiddenCubes.Raw; }
@@ -334,7 +337,7 @@ public partial class MainWindow : Window, IDisposable
             for (var size = 5; size >= 1; size--) {
                 var blocks = (Rows.Count + size - 1) / size;
                 var lines = Math.Ceiling((double)blocks / Math.Min(blocks, maxAcross));
-                if (lines * (size * 32 + 15) > MeterScroll.ViewportHeight) continue;
+                if (lines * (size * 32 + 12) > MeterScroll.ViewportHeight) continue;
                 chunkSize = size; break;
             }
         }
@@ -359,6 +362,9 @@ public partial class MainWindow : Window, IDisposable
     {
         var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         _tracker.Tick(now);
+        if (!_preview && _capture?.Status.State is CaptureState.WaitingForGame or CaptureState.Stopped or CaptureState.Error)
+            _dungeonEnergy.Reset();
+        RefreshEnergy();
         if (!_preview)
         {
             if (now - _lastStatusSave >= 2000)
@@ -373,7 +379,7 @@ public partial class MainWindow : Window, IDisposable
                     ShopPollMs = _shopTimer.Interval.TotalMilliseconds, Shop = _shopPets?.DiagnosticState, PetMap = _petMap?.DiagnosticState,
                     PlayerPosition = _playerPosition.Snapshot(), PlayerScope = _tracker.InDungeon ? "DungeonParticipants" : "PartyOrForce", Group = _tracker.GroupState,
                     PositionTracking = _playerPosition.Diagnostics(now), CaptureDiagnostics = (_capture as PktmonCapture)?.Statistics(),
-                    LocalPlayer = _identity?.State,
+                    LocalPlayer = _identity?.State, DungeonEnergy = _dungeonEnergy.Snapshot(),
                     HiddenCube = _cube?.DiagnosticState, Hub = _hub?.DiagnosticState, PetTracker = _petTracker?.DiagnosticState, ItemAdvice = _itemAdvice?.DiagnosticState, ArcanaAdvice = _arcanaAdvice?.DiagnosticState, GenusAdvice = _genusAdvice?.DiagnosticState
                 });
                 try { File.WriteAllText(Path.Combine(UserSettings.DataDirectory, "session-status.json"), json); }
@@ -459,6 +465,15 @@ public partial class MainWindow : Window, IDisposable
         ReflowColumns();
         EmptyLabel.Visibility = players.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         EmptyLabel.Text = healing ? "Brak odczytanego leczenia w tej walce." : "Brak odczytanych obrażeń.";
+    }
+
+    private void RefreshEnergy()
+    {
+        var state = _dungeonEnergy.Snapshot();
+        DungeonEnergyLabel.Text = state.Total is { } total ? total.ToString("N0") : "—";
+        DungeonEnergyFooter.ToolTip = state.Total is { } value
+            ? $"Energia Odyle na dungeony\nPodstawowa: {state.Basic:N0}\nDoładowana: {state.Charged:N0}\nRazem: {value:N0}\nOdczyt serwera: {DateTimeOffset.FromUnixTimeMilliseconds(state.Timestamp).ToLocalTime():HH:mm:ss}"
+            : "Czekam na potwierdzony odczyt energii bieżącej postaci.";
     }
 
     private void SetGroupRate(EncounterSnapshot? snapshot, bool healing)
@@ -633,6 +648,8 @@ public partial class MainWindow : Window, IDisposable
     {
         var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         _tracker.Process(new SelfIdentifiedEvent(now - 30000, 100, "Aurelia", 2314, GameClass.Cleric, CombatPower: 169660));
+        _dungeonEnergy.Process(new SelfIdentifiedEvent(now - 30000, 100, "Aurelia", 2314, GameClass.Cleric));
+        _dungeonEnergy.Process(new DungeonEnergyEvent(now, 120, 840)); RefreshEnergy();
         _tracker.Process(new PlayerSeenEvent(now - 30000, 101, "Kael", 2314, GameClass.Gladiator));
         _tracker.Process(new PlayerSeenEvent(now - 30000, 102, "Nyra", 2314, GameClass.Sorcerer));
         _tracker.Process(new PlayerSeenEvent(now - 30000, 103, "Soren", 2314, GameClass.Chanter));

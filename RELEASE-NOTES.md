@@ -1,3 +1,11 @@
+# 0.2.12 — energia na dungeony
+
+- Sama ikona energii i liczba w lewym dolnym rogu DPS metera, bez etykiety: suma energii Odyle podstawowej i doładowanej. Podpowiedź pokazuje oba składniki i czas potwierdzenia przez serwer.
+- Odczyt zasobu 60000001 z pełnej listy 0B 61 i zmian 0C 61. Walidacja identyfikatora, masek, wartości, długości, varintów i niejednoznacznych wpisów. Zera są poprawnym odczytem; nieznany stan to „—”.
+- Stan dotyczy aktualnej postaci i sesji, niezależnie od wybranej historii walki. Bez OCR, zgadywania regeneracji i przenoszenia zapisu energii między uruchomieniami. Podczas zmiany tożsamości poprzedni wynik jest ukrywany.
+- Pierwszy odczyt wymaga listy lub zmiany zasobu wysłanej przez serwer; przy starcie Aurum po zalogowaniu może być potrzebne jednorazowe ponowne wejście na postać.
+- 491 testów: udokumentowany publiczny pakiet logowania, zmiany/zera, pakiety błędne i obce zasoby, stare aktualizacje, ponowne rozpoznanie i zmiana postaci. Stopka WPF sprawdzona w sześciu rozmiarach z 5–24 graczami. Bieżący odczyt wymaga potwierdzenia w grze.
+
 # 0.2.11 — jednoliniowy ranking
 
 - Jeden wiersz na gracza: własny symbol klasy, jasny nick, zaokrąglone CP, łączne obrażenia/leczenie, złoty DPS/HPS i udział %. Wartości mają stałe, wyrównane kolumny.

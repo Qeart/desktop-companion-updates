@@ -35,7 +35,7 @@
  </Window.Resources>
  <Border x:Name="Frame" Background="#E0101215" BorderBrush="#776047" BorderThickness="1" CornerRadius="8" Padding="5,3,5,4">
   <Grid>
-   <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+   <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="14" /></Grid.RowDefinitions>
    <Grid x:Name="DragArea" Height="20" Margin="0,0,0,3" Background="Transparent" Cursor="SizeAll" ToolTipService.InitialShowDelay="400"
          PreviewMouseLeftButtonDown="HeaderDown" PreviewMouseMove="HeaderMove" PreviewMouseLeftButtonUp="HeaderUp" LostMouseCapture="HeaderCaptureLost">
     <Grid.ToolTip><ToolTip><StackPanel MaxWidth="340">
@@ -73,8 +73,8 @@
       <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
       <ItemsControl.ItemContainerStyle><Style TargetType="ContentPresenter"><Setter Property="Width" Value="{DynamicResource MeterColumnWidth}" /></Style></ItemsControl.ItemContainerStyle>
       <ItemsControl.ItemTemplate><DataTemplate>
-       <StackPanel Margin="1,0,2,3">
-        <TextBlock Text="{Binding Caption}" FontSize="8" Foreground="{StaticResource Muted}" Margin="3,0,0,2">
+       <StackPanel Margin="1,0,2,1">
+        <TextBlock Text="{Binding Caption}" FontSize="8" Foreground="{StaticResource Muted}" Margin="3,0,0,1">
          <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><DataTrigger Binding="{Binding ShowCaption}" Value="False"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger></Style.Triggers></Style></TextBlock.Style>
         </TextBlock>
         <ItemsControl ItemsSource="{Binding Rows}" ItemTemplate="{StaticResource CompactPlayerRow}" />
@@ -84,6 +84,10 @@
     </ScrollViewer>
     <TextBlock x:Name="EmptyLabel" Text="Dane pojawią się podczas walki." Foreground="{StaticResource Muted}" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="260" TextAlignment="Center" />
    </Grid>
+   <StackPanel x:Name="DungeonEnergyFooter" Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="3,0,0,0" ToolTipService.InitialShowDelay="250">
+    <Path Data="M7,0 L0,7 4,7 3,13 10,5 6,5 Z" Fill="{StaticResource Gold}" Stretch="Uniform" Width="8" Height="11" Margin="0,0,4,0" VerticalAlignment="Center" />
+    <TextBlock x:Name="DungeonEnergyLabel" Text="—" FontSize="9" Foreground="{StaticResource Gold}" VerticalAlignment="Center" />
+   </StackPanel>
   </Grid>
  </Border>
 </Window>

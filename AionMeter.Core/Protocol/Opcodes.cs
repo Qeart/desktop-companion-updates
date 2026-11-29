@@ -23,6 +23,8 @@ public static class Opcodes
     public const ushort Dot = 0x0538;
     public const ushort RemainHp = 0x008D;
     public const ushort InstanceTimer = 0x0061;  // map u32, kind u8, start u64 ms, end u64 ms
+    public const ushort ContentEntries = 0x0B61; // full list of local content resources, including Odyle
+    public const ushort ContentEntryUpdate = 0x0C61; // changed local resources
     public const ushort ObjectSpawn = 0x3436;    // a world object in view: id, 2 bytes, template u32, x y z f32 …
     public const ushort ObjectGone = 0x3536;     // id, reason bytes
     public const ushort KillCredit = 0x048D;
@@ -49,6 +51,8 @@ public static class Opcodes
         BattleToggle => "BattleToggle",
         HpMp => "HpMp",
         PartyRoster => "PartyRoster",
+        ContentEntries => "ContentEntries",
+        ContentEntryUpdate => "ContentEntryUpdate",
         FieldBossList => "FieldBosses",
         _ => $"{op >> 8:x2} {op & 0xFF:x2}",
     };

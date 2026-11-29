@@ -60,6 +60,8 @@ public sealed record SelfIdentifiedEvent(long TimeMs, uint ActorId, string Name,
 
 /// <summary>A validated own-stat update (4A 36), including an unchanged/empty update.</summary>
 public sealed record OwnStatsEvent(long TimeMs, uint ActorId) : GameEvent(TimeMs);
+/// <summary>Current local Odyle resource. Null values in a full list invalidate the previous reading.</summary>
+public sealed record DungeonEnergyEvent(long TimeMs, uint? Basic, uint? Charged, bool FullList = false) : GameEvent(TimeMs);
 /// <summary>A real zone/character transition invalidates the previous entity binding.</summary>
 public sealed record LocalIdentityLostEvent(long TimeMs, bool IsZoneChange = false) : GameEvent(TimeMs);
 

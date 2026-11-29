@@ -43,6 +43,10 @@ public sealed class PacketParser
 
         switch (opcode)
         {
+            case Opcodes.ContentEntries:
+            case Opcodes.ContentEntryUpdate:
+                if (Resources.DungeonEnergyReader.Read(opcode, body, TimeMs) is { } energy) Emit(energy);
+                break;
             case 0x1392:
             case 0x1D97:
                 if (body.Length == 2 && body[0] == 0 && body[1] == 0) Emit(new GroupLeftEvent(TimeMs));

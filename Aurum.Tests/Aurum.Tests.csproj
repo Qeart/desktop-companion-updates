@@ -8,4 +8,5 @@
   <Using Include="Xunit" />
  </ItemGroup>
  <ItemGroup><None Include="../data/gear-advice.json;../data/arcana-advice.json;../data/genus-insight-advice.json" Link="bis-data/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+ <ItemGroup><None Update="Fixtures/odyle-login-2026-10-29.hex" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 </Project>
