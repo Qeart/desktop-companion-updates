@@ -121,6 +121,7 @@ public partial class MainWindow : Window, IDisposable
             _savedNamesVersion = _tracker.CacheVersion;
         }
         InitializeComponent(); DataContext = this; MeterBrand.Source = AurumBrand.Image;
+        DungeonEnergyIcon.Source = ClassEmblems.EnergyIcon;
         MeterColumnsMenu.IsChecked = _settings.MeterColumns;
         MeterScroll.SizeChanged += (_, _) => ReflowColumns();
         MeterScroll.ScrollChanged += (_, e) => { if (e.ViewportWidthChange != 0 || e.ViewportHeightChange != 0) ReflowColumns(); };
@@ -475,10 +476,28 @@ public partial class MainWindow : Window, IDisposable
         // Hide the footer value then, but do not erase the resource/identity hand-off.
         if (!_preview && _capture?.Status.State != CaptureState.Capturing)
             state = new(null, null, state.Timestamp, "AwaitingConnection");
-        DungeonEnergyLabel.Text = state.Total is { } total ? total.ToString("N0") : "—";
+        var cap = _settings.DungeonEnergyBasicCap is 560 or 840 ? _settings.DungeonEnergyBasicCap : null;
+        var known = state.Total.HasValue;
+        EnergyBasic.Text = known ? state.Basic!.Value.ToString("0") : "—";
+        EnergyCharged.Text = known ? $"(+{state.Charged!.Value:0})" : "";
+        EnergyLimit.Text = known ? "/" + (cap?.ToString() ?? "—") : "";
         DungeonEnergyFooter.ToolTip = state.Total is { } value
-            ? $"Energia Odyle na dungeony\nPodstawowa: {state.Basic:N0}\nDoładowana: {state.Charged:N0}\nRazem: {value:N0}\nOdczyt serwera: {DateTimeOffset.FromUnixTimeMilliseconds(state.Timestamp).ToLocalTime():HH:mm:ss}"
+            ? $"Energia Odyle na dungeony\nPodstawowa: {state.Basic:N0}\nDoładowana: {state.Charged:N0}\nRazem: {value:N0}\nLimit podstawowej: {(cap.HasValue ? cap + " · ustawiony ręcznie" : "nieustalony")}\nPrawy przycisk myszy: zmień limit\nOdczyt serwera: {DateTimeOffset.FromUnixTimeMilliseconds(state.Timestamp).ToLocalTime():HH:mm:ss}"
             : "Czekam na potwierdzony odczyt energii bieżącej postaci.";
+    }
+
+    private void EnergyMenuOpened(object sender, RoutedEventArgs e)
+    {
+        EnergyCap840.IsChecked = _settings.DungeonEnergyBasicCap == 840;
+        EnergyCap560.IsChecked = _settings.DungeonEnergyBasicCap == 560;
+        EnergyCapUnknown.IsChecked = !EnergyCap840.IsChecked && !EnergyCap560.IsChecked;
+    }
+    private void EnergyCapClick(object sender, RoutedEventArgs e)
+    {
+        var cap = (sender as MenuItem)?.Tag?.ToString();
+        _settings.DungeonEnergyBasicCap = cap == "840" ? 840 : cap == "560" ? 560 : null;
+        if (!_preview) _settings.Save();
+        RefreshEnergy();
     }
 
     private void SetGroupRate(EncounterSnapshot? snapshot, bool healing)

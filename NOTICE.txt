@@ -81,6 +81,9 @@ The C# resource ledger is independent of inferred combat actor identity.
 207 pet portraits are from keytftw/aion2pettracker, commit
 8a57ba3c36ce0cccb9c783c35ffba4fd2983c3f6 (GPL-3.0), originally Questlog/NCSOFT
 game-art snapshots. See data/pet-icons/NOTICE.md and licenses/PetPortraits-GPL-3.0.txt.
+Class emblems and the Odyle icon use unmodified game PNGs from A2Tools-DPS-Meter
+at the commit attributed above. Game artwork belongs to NCSOFT and the respective
+rights holders. See data/aion-icons/NOTICE.md for the exact file mapping.
 Genus Insight stat names and per-slot availability use factual client-table
 snapshots preserved by 265ada/aion2-macros, commit
 42ca0fb76d544449fe6195b0c1c34e83fdae5ae1 (tools/genus_src). No code or value

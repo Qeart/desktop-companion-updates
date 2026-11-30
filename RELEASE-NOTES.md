@@ -1,3 +1,11 @@
+# 0.2.15 — ikony gry i zapis energii
+
+- Ikony klas z gry zastępują własne symbole Aurum. Współdzielone obrazy są wczytywane raz, poza odświeżaniem rankingu. Kolory pasków klas pozostają.
+- Stopka używa ikony Odyle i zapisu `podstawowa(+doładowana)/limit`, z turkusowym składnikiem doładowanym. Zera są wyświetlane; nieznany odczyt pozostaje kreską.
+- Limit podstawowej energii można ustawić prawym przyciskiem przy liczniku: 560, 840 lub nieustalony. Bez przypisywania każdemu kontu tego samego limitu; obecny dekoder nie potwierdza członkostwa.
+- Zachowane dotychczasowe zasady odczytu energii. Pierwszy odczyt nadal wymaga odpowiedniej wiadomości serwera; zmiana wyglądu nie rozwiązuje braku takiej wiadomości.
+- 501 testów silnika i sprawdzenie WPF w sześciu rozmiarach, z 5–24 graczami: ikony klas i Odyle, kolory, oba składniki energii, zera i nieustalony limit; nagłówek nadal zajmuje 27 px.
+
 # 0.2.14 — trwały stan energii między mapami
 
 - Energia jest osobnym saldem przypisanym do nazwanej postaci, potwierdzanym bezpośrednim rekordem serwera. Nie korzysta z przejściowej identyfikacji aktora używanej przez licznik walki.

@@ -15,6 +15,8 @@ If installing over an older portable copy, close that copy from its tray menu fi
 
 Use the round floating menu or Ctrl+Shift+A. Ctrl+Shift+M toggles the meter;
 Ctrl+Shift+G opens the pet atlas. Hold Ctrl over an equipment tooltip for advice.
+Meter rows use game class icons. The Odyle footer shows basic(+charged)/capacity;
+right-click it to set the account's basic capacity (unknown until selected).
 
 ## Updates and local data
 

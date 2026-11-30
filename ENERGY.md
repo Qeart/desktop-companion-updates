@@ -4,6 +4,18 @@ The Odyle reader accepts entry 60000001 from the full 0B61 list and 0C61 updates
 Unknown data is represented by a dash, and zero is a valid confirmed value.
 There is no recharge prediction or persistent energy cache.
 
+## Display and capacity
+
+The meter footer uses the game's Odyle icon and displays
+`basic(+charged)/basic capacity`. Basic and capacity are white; charged energy
+is cyan. An unknown balance remains a dash; confirmed zero is displayed as zero.
+The capacity is not the sum of both balances and is not decoded by the current
+resource reader. The footer's right-click menu sets a manual account preference
+(560, 840, or unknown), saved as `DungeonEnergyBasicCap` in settings.json.
+The default is unknown, shown as `/—` alongside a known balance. Membership is
+not inferred from the charged balance. This display change leaves the resource
+reader and ownership rules below unchanged.
+
 ## Correct source
 
 `MainWindow` sends raw decoded server events directly to `DungeonEnergyTracker`.
