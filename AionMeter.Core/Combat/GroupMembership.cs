@@ -15,6 +15,8 @@ internal sealed class GroupMembership
     public bool AwaitingSelfConfirmation { get; private set; }
     public int Version { get; private set; }
     public int NamedMembers => _members.Count;
+    public uint? ConfirmedGroupId => AwaitingSelfConfirmation ? null : _groupId;
+    public uint? CarriedGroupId => _groupId;
     public int RecentActors(long now) => _presence.Count(p => now - p.Value <= 10_000);
     private static string Key(string name) => name.Trim().ToUpperInvariant();
     public void SetSelf(PlayerInfo? self)

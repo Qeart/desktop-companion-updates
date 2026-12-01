@@ -60,7 +60,7 @@
       <MenuItem Header="Historia walk…" Click="HistoryClick" />
       <MenuItem Header="Nowy pomiar" Click="ResetClick" />
       <Separator />
-      <MenuItem x:Name="MeterColumnsMenu" Header="Kolumny · do 5 osób" IsCheckable="True" Click="MeterColumnsClick" ToolTip="Automatyczny podział od około 500 px szerokości okna. Zakresy rankingu, do 5 osób w bloku." />
+      <MenuItem x:Name="MeterColumnsMenu" Header="Kolumny party / rankingu" IsCheckable="True" Click="MeterColumnsClick" ToolTip="Potwierdzone party osobno; przy braku danych podpisany ranking. Dwie kolumny od około 500 px szerokości okna." />
       <Separator />
       <MenuItem Header="Ukryj licznik · Ctrl+Shift+M" Click="HideClick" />
      </ContextMenu></Button.ContextMenu>
@@ -74,7 +74,7 @@
       <ItemsControl.ItemContainerStyle><Style TargetType="ContentPresenter"><Setter Property="Width" Value="{DynamicResource MeterColumnWidth}" /></Style></ItemsControl.ItemContainerStyle>
       <ItemsControl.ItemTemplate><DataTemplate>
        <StackPanel Margin="1,0,2,1">
-        <TextBlock Text="{Binding Caption}" FontSize="8" Foreground="{StaticResource Muted}" Margin="3,0,0,1">
+        <TextBlock Text="{Binding Caption}" ToolTip="{Binding CaptionTip}" FontSize="8" Foreground="{StaticResource Muted}" Margin="3,0,0,1">
          <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><DataTrigger Binding="{Binding ShowCaption}" Value="False"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger></Style.Triggers></Style></TextBlock.Style>
         </TextBlock>
         <ItemsControl ItemsSource="{Binding Rows}" ItemTemplate="{StaticResource CompactPlayerRow}" />

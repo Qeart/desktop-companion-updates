@@ -55,6 +55,10 @@ public sealed record EncounterSnapshot(
     int TargetCode = 0,
     int Attackers = 0)
 {
+    // Roster keys/slots are facts; a ten-member roster alone does not establish subgroups.
+    public int MapId { get; init; }
+    public uint? OwnPartyKey { get; init; }
+    public IReadOnlyList<PartyRosterEvent> PartyRosters { get; init; } = [];
     /// <summary>Live estimate from recent confirmed HP loss; never persisted as a historical prediction.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
     public BossKillEstimate? KillEstimate { get; init; }

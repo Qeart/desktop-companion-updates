@@ -32,6 +32,8 @@ public sealed class PacketParser
 
     /// <summary>Optional raw packet tap for the diagnostics dump.</summary>
     public Action<long, ushort, ReadOnlySpan<byte>>? Tap { get; set; }
+    /// <summary>Validated roster evidence only, including records nested in bundles.</summary>
+    public Action<PartyRosterEvent, ReadOnlySpan<byte>>? RosterTap { get; set; }
 
     /// <summary>Diagnostics: every accepted damage record's raw header fields (layout, damage type, modifier byte, direction byte).</summary>
     public Action<DamageEvent, int, uint, byte, byte>? DamageTap { get; set; }
@@ -624,9 +626,11 @@ public sealed class PacketParser
         if (partyNameLength > 64 || o + partyNameLength + 18 > b.Length || !IsText(b.Slice(o, partyNameLength))) return false;
         o += partyNameLength;
         if (b[o] is < 1 or > 12) return false; // party size
+        var capacity = b[o];
+        var dungeonId = (int)Wire.U32(b, o + 1);
         o += 1 + 4 + 2 + 8 + 3;                // size, dungeon, 2 bytes, leader dbid, 3 bytes
         if (!Wire.TryVarint(b, ref o, out var count) || count > 12) return false;
-        if (count == 0) { Emit(new PartyRosterEvent(TimeMs, [], groupId, true)); return true; }
+        if (count == 0) { EmitRoster(new(TimeMs, [], groupId, true, capacity, dungeonId), b[..o]); return true; }
 
         var members = new List<PartyMemberInfo>();
         var complete = false;
@@ -672,7 +676,7 @@ public sealed class PacketParser
             var power = BinaryPrimitives.ReadUInt64LittleEndian(b[(anchor + 5)..]);
             if (power > MaxCombatPower) break;
             o = anchor + 5 + 8;
-            members.Add(new PartyMemberInfo(name, server, (int)level, gear is >= 1 and <= 50_000 ? (int)gear : 0, (long)power, cls));
+            members.Add(new PartyMemberInfo(name, server, (int)level, gear is >= 1 and <= 50_000 ? (int)gear : 0, (long)power, cls, slot));
 
             if (i + 1 == count || slot >= count) { complete = true; break; }
             var nextMember = FindRosterMember(b, o, (byte)(slot + 1));
@@ -685,8 +689,16 @@ public sealed class PacketParser
             o = nextMember;
         }
         if (members.Count == 0) return false;
-        Emit(new PartyRosterEvent(TimeMs, members, groupId, complete));
+        // Keep the remaining bounded body for a partial roster: it may contain
+        // the currently unsupported force/subgroup tail that stopped the walk.
+        EmitRoster(new(TimeMs, members, groupId, complete, capacity, dungeonId), complete ? b[..Math.Min(b.Length, o + 3)] : b);
         return true;
+    }
+
+    private void EmitRoster(PartyRosterEvent roster, ReadOnlySpan<byte> raw)
+    {
+        RosterTap?.Invoke(roster, raw[..Math.Min(raw.Length, 16384)]);
+        Emit(roster);
     }
 
     /// <summary>Rosters also ride inside other packets and in the bundles embedded in them, like identity records.</summary>

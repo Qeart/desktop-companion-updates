@@ -1,3 +1,11 @@
+# 0.2.17 — skład party i historia
+
+- Zachowanie klucza party, slotów, pojemności i instancji z istniejącego czytnika listy składu. Historia wersji 2 zapisuje te informacje razem z walką, zamiast używać składu z innej, późniejszej sesji.
+- Osobne potwierdzone listy party sterują przynależnością do kolumn; DPS/HPS ustala kolejność tylko wewnątrz party. Numeracja w Aurum zaczyna się od własnego party. Uczestnicy bez potwierdzonego przypisania mają osobny podpis.
+- Starsza historia i płaska lista całego force pozostają wyraźnie podpisanym rankingiem. Nie dzielimy globalnych slotów co pięć bez potwierdzenia ich znaczenia.
+- Lokalna, ograniczona diagnostyka wiadomości składu umożliwia porównanie odczytu z rzeczywistymi podgrupami. Pełne potwierdzenie bieżącego wariantu pakietów wymaga testu dwóch party w grze. Szczegóły: RAID-PARTIES.md.
+- Testy obejmują zmianę rankingu bez zmiany party, HEAL, starszą historię, zapis/odczyt danych składu, sloty, niepewne dane, wczytywanie mapy i odrzucanie obcych list. Podgląd WPF sprawdzono w dziewięciu rozmiarach oraz z odmienną przynależnością party i kolejnością DPS.
+
 # 0.2.16 — automatyczne kolumny w węższym liczniku
 
 - Dla więcej niż pięciu uczestników dwie kolumny rankingu mogą pojawić się już od około 500 px szerokości okna, zamiast wymagać ponad 600 px. Węższe kolumny korzystają z istniejącego kompaktowego wiersza; łączne obrażenia pozostają w podpowiedzi.

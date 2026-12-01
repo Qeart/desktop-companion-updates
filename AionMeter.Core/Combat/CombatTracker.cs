@@ -17,6 +17,7 @@ public sealed class CombatTracker
     private Encounter? _current;
     private bool _viewCleared;
     private readonly GroupMembership _group = new();
+    private readonly Dictionary<uint, PartyRosterEvent> _partyRosters = [];
     private readonly List<GameEvent> _pendingGroupSummons = [];
     public object GroupState { get { lock (_gate) return new { GroupOnly = Options.GroupOnly, SelfKnown = _entities.SelfId != null,
         NamedMembers = _group.NamedMembers, MembershipSource = InDungeon ? "DungeonParticipants" : "OwnRoster", MapId = _entities.MapId,
@@ -95,7 +96,7 @@ public sealed class CombatTracker
                     // valid; the following zone event must not erase that fact.
                     if (_current is { IsActive: true }) Finish(EncounterEndReason.ZoneChange, _current.LastDamageMs);
                     _entities.ForgetSelf();
-                    if (lost.IsZoneChange) _group.SuspendSelf(); else _group.ForgetSelf();
+                    if (lost.IsZoneChange) _group.SuspendSelf(); else { _group.ForgetSelf(); _partyRosters.Clear(); }
                     _pendingGroupSummons.Clear();
                     break;
                 case DamageEvent d:
@@ -114,16 +115,18 @@ public sealed class CombatTracker
                     break;
                 case PartyRosterEvent roster:
                     var groupBeforeRoster = _group.Version;
-                    if (Options.GroupOnly && !_group.Roster(roster)) break;
+                    _pendingRosters.Add(roster); // retain evidence even when it cannot authorize DPS membership
+                    var ownRoster = _group.Roster(roster);
                     if (_group.Version != groupBeforeRoster) OnGroupChanged();
+                    RememberPartyRoster(roster);
+                    if (Options.GroupOnly && !ownRoster) break;
                     foreach (var m in roster.Members) _entities.SetGear(m.Name, m.GearScore, m.CombatPower);
-                    _pendingRosters.Add(roster);
                     break;
                 case GroupMemberSeenEvent member:
                     _group.Seen(member.ActorId, member.TimeMs);
                     break;
                 case GroupLeftEvent:
-                    _group.Clear(); OnGroupChanged(); break;
+                    _group.Clear(); OnGroupChanged(); _partyRosters.Clear(); break;
                 case PlayerSeenEvent p:
                     _entities.UpsertPlayer(p.ActorId, p.Name, p.ServerId, p.Class);
                     LinkSummonsCastBy(p.ActorId, p.Name);
@@ -187,6 +190,8 @@ public sealed class CombatTracker
                     if (_current is { IsActive: true }) Finish(EncounterEndReason.ZoneChange, _current.LastDamageMs);
                     _entities.OnZoneChanged(z.MapId, z.ZoneName);
                     _group.ClearActorIds(); _pendingGroupSummons.Clear();
+                    foreach (var roster in _partyRosters.Values.Where(r => r.GroupId != _group.CarriedGroupId && r.MapId != z.MapId &&
+                        !(_group.CarriedGroupId == null && r.MapId == 0)).ToArray()) _partyRosters.Remove(roster.GroupId);
                     break;
             }
         }
@@ -656,8 +661,31 @@ public sealed class CombatTracker
 
     private void StartEncounter(long timeMs)
     {
-        _current = new Encounter { StartMs = timeMs, LastDamageMs = timeMs, Zone = _entities.ZoneName };
+        _current = new Encounter { StartMs = timeMs, LastDamageMs = timeMs, Zone = _entities.ZoneName,
+            MapId = _entities.MapId, OwnPartyKey = _group.ConfirmedGroupId };
+        foreach (var roster in _partyRosters.Values.Where(r => r.GroupId == _current.OwnPartyKey ||
+            GameData.IsDungeonMap(_current.MapId) && r.MapId == _current.MapId)) _current.PartyRosters[roster.GroupId] = roster;
         _viewCleared = false;
+    }
+
+    private void RememberPartyRoster(PartyRosterEvent roster)
+    {
+        if (!roster.Complete || roster.GroupId == 0) return;
+        if (_partyRosters.TryGetValue(roster.GroupId, out var previous) && previous.TimeMs > roster.TimeMs) return;
+        if (roster.Members.Count == 0) { _partyRosters.Remove(roster.GroupId); return; }
+        // Bounded session evidence; never used to broaden combat eligibility.
+        if (_partyRosters.Count >= 12 && !_partyRosters.ContainsKey(roster.GroupId)) {
+            var oldest = _partyRosters.Values.Where(r => r.GroupId != _group.ConfirmedGroupId).MinBy(r => r.TimeMs);
+            if (oldest == null) return;
+            _partyRosters.Remove(oldest.GroupId);
+        }
+        var copy = roster with { Members = roster.Members.ToArray() };
+        _partyRosters[copy.GroupId] = copy;
+        if (_current is { IsActive: true } active && (copy.GroupId == _group.ConfirmedGroupId ||
+            GameData.IsDungeonMap(active.MapId) && copy.MapId == active.MapId)) {
+            active.PartyRosters[copy.GroupId] = copy;
+            active.OwnPartyKey = _group.ConfirmedGroupId;
+        }
     }
 
     private Combatant GetCombatant(Encounter enc, uint actorId)
@@ -888,7 +916,8 @@ public sealed class CombatTracker
             enc.Id, Title(enc), enc.Zone, ToTime(enc.StartMs), enc.ClockMs(nowMs), combatMs, enc.IsActive, enc.Reason,
             enc.TotalDamage, enc.TotalDamage / seconds, boss, rows, MainTargetCode(enc),
             enc.Attackers.Count + rows.Count(r => !r.IsUnknownSummons && !enc.Attackers.Contains(r.ActorId)))
-        { KillEstimate = enc.IsActive ? enc.BossKillTime.Estimate(nowMs) : null };
+        { KillEstimate = enc.IsActive ? enc.BossKillTime.Estimate(nowMs) : null,
+            MapId = enc.MapId, OwnPartyKey = enc.OwnPartyKey, PartyRosters = enc.PartyRosters.Values.ToArray() };
     }
 
     private CombatantDetail BuildDetail(Encounter enc, Combatant c, int maxCasts)
@@ -930,7 +959,7 @@ public sealed class CombatTracker
             .OrderByDescending(c => c.Total.Damage)
             .Select(c => BuildDetail(enc, c, 5_000))
             .ToList();
-        return new FightRecord(1, snapshot, details);
+        return new FightRecord(2, snapshot, details);
     }
 
     /// <summary>Null when nothing was measured, so the UI can show a dash instead of a fake zero.</summary>

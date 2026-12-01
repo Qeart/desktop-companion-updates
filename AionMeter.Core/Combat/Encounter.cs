@@ -151,6 +151,9 @@ public sealed class Combatant
 
 public sealed class Encounter
 {
+    public int MapId { get; init; }
+    public uint? OwnPartyKey { get; set; }
+    public Dictionary<uint, PartyRosterEvent> PartyRosters { get; } = [];
     public uint? SelfIdAtEnd { get; set; }
     public Guid Id { get; } = Guid.NewGuid();
     public required long StartMs { get; init; }

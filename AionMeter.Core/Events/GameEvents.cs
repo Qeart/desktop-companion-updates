@@ -68,13 +68,14 @@ public sealed record LocalIdentityLostEvent(long TimeMs, bool IsZoneChange = fal
 /// <summary>One member of the party roster: the only place the server gives other players' gear score and combat power.</summary>
 /// <param name="GearScore">Equipment item level ("GS"); 0 when it did not read.</param>
 /// <param name="CombatPower">Combat power ("CP"), as on the character sheet.</param>
-public sealed record PartyMemberInfo(string Name, int ServerId, int Level, int GearScore, long CombatPower, GameClass Class);
+public sealed record PartyMemberInfo(string Name, int ServerId, int Level, int GearScore, long CombatPower, GameClass Class, int Slot = 0);
 
 /// <summary>
 /// The party roster (<c>02 97</c>), sent whenever the party changes. Members are named, not identified by entity id:
 /// the meter joins them to the players it sees by name.
 /// </summary>
-public sealed record PartyRosterEvent(long TimeMs, IReadOnlyList<PartyMemberInfo> Members, uint GroupId = 0, bool Complete = true) : GameEvent(TimeMs);
+public sealed record PartyRosterEvent(long TimeMs, IReadOnlyList<PartyMemberInfo> Members, uint GroupId = 0, bool Complete = true,
+    int Capacity = 0, int MapId = 0) : GameEvent(TimeMs);
 public sealed record GroupMemberSeenEvent(long TimeMs, uint ActorId) : GameEvent(TimeMs);
 public sealed record GroupLeftEvent(long TimeMs) : GameEvent(TimeMs);
 

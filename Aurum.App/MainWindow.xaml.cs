@@ -29,11 +29,13 @@ public partial class MainWindow : Window, IDisposable
     private int _columnRowCount = -1;
     private bool _columnChunks;
     private int _columnChunkSize;
+    private string? _partyColumnSignature;
     private readonly UserSettings _settings;
     private readonly bool _preview;
     private readonly GameData _data;
     private readonly CombatTracker _tracker;
     private readonly DungeonEnergyTracker _dungeonEnergy = new();
+    private RaidRosterDiagnostics? _raidRosterDiagnostics;
     private readonly LocalPlayerResolver? _identity;
     private readonly KnownCharacterStore? _characters;
     private int _savedCharacterVersion;
@@ -179,7 +181,11 @@ public partial class MainWindow : Window, IDisposable
             _capture.EventDecoded += _dungeonEnergy.Process;
             _capture.EventDecoded += _identity.Process;
             var positionPipeline = _capture switch { PktmonCapture pktmon => pktmon.Pipeline, LiveCapture live => live.Pipeline, _ => null };
-            if (positionPipeline != null) { positionPipeline.Parser.Tap += _playerPosition.Raw; positionPipeline.Parser.Tap += _hiddenCubes.Raw; }
+            if (positionPipeline != null) {
+                positionPipeline.Parser.Tap += _playerPosition.Raw; positionPipeline.Parser.Tap += _hiddenCubes.Raw;
+                _raidRosterDiagnostics = new RaidRosterDiagnostics(Path.Combine(UserSettings.DataDirectory, "raid-rosters.jsonl"));
+                positionPipeline.Parser.RosterTap += _raidRosterDiagnostics.Record;
+            }
             _identity.EventDecoded += ev => { if (ev is MarketTabEvent market) Interlocked.Exchange(ref _shopTabRequest, market.Tab); };
             _identity.EventDecoded += ev => { if (ev is ZoneChangedEvent zone) Interlocked.Exchange(ref _gameMapId, zone.MapId); };
             _capture.Start();
@@ -336,6 +342,33 @@ public partial class MainWindow : Window, IDisposable
         var availableWidth = MeterScroll.ActualWidth > 0 ? MeterScroll.ActualWidth : Math.Max(1, Width - 12);
         var width = MeterScroll.ViewportWidth > 0 ? MeterScroll.ViewportWidth : availableWidth;
         var maxAcross = Math.Max(1, (int)(availableWidth / 240));
+        if (_settings.MeterColumns && Rows.Count > 5 && _snapshot is { } partySnapshot &&
+            RaidPartyLayout.Read(partySnapshot) is { Count: > 0 } parties)
+        {
+            var groups = parties.Select((party, index) => new {
+                Caption = $"Party {index + 1}" + (party.IsOwn ? " · Ty" : ""),
+                Rows = Rows.Where(r => party.Actors.Contains(r.ActorId)).ToArray()
+            }).Where(g => g.Rows.Length > 0).ToList();
+            var known = parties.SelectMany(p => p.Actors).ToHashSet();
+            var unknown = Rows.Where(r => !known.Contains(r.ActorId)).ToArray();
+            if (unknown.Length > 0) groups.Add(new { Caption = "Nieustalone party", Rows = unknown });
+            var signature = string.Join(";", groups.Select(g => g.Caption + ":" + string.Join(",", g.Rows.Select(r => Rows.IndexOf(r)))))
+                + "/" + string.Join(",", Rows.Select(r => r.ActorId));
+            var partyWidth = Math.Floor(width / Math.Min(maxAcross, groups.Count));
+            var partyAmountWidth = partyWidth >= 300 ? 50d : 0d;
+            if (Resources["MeterAmountWidth"] is not GridLength oldPartyAmount || oldPartyAmount.Value != partyAmountWidth)
+                Resources["MeterAmountWidth"] = new GridLength(partyAmountWidth);
+            if (Resources["MeterColumnWidth"] is not double oldPartyWidth || Math.Abs(oldPartyWidth - partyWidth) >= 1)
+                Resources["MeterColumnWidth"] = partyWidth;
+            if (_partyColumnSignature == signature) return;
+            _partyColumnSignature = signature; _columnRowCount = -1;
+            Columns.Clear();
+            foreach (var group in groups) Columns.Add(new(group.Rows, 1, true, group.Caption,
+                group.Caption == "Nieustalone party" ? "Brak potwierdzonego przypisania tych uczestników do party." :
+                "Skład z potwierdzonej listy party. Wewnątrz: kolejność według DPS/HPS. Twoje party jest numerowane jako pierwsze w Aurum."));
+            return;
+        }
+        _partyColumnSignature = null;
         var chunks = _settings.MeterColumns && Rows.Count > 5 && maxAcross > 1;
         var chunkSize = 5;
         if (chunks && MeterScroll.ViewportHeight > 0) {
@@ -386,6 +419,9 @@ public partial class MainWindow : Window, IDisposable
                     PlayerPosition = _playerPosition.Snapshot(), PlayerScope = _tracker.InDungeon ? "DungeonParticipants" : "PartyOrForce", Group = _tracker.GroupState,
                     PositionTracking = _playerPosition.Diagnostics(now), CaptureDiagnostics = (_capture as PktmonCapture)?.Statistics(),
                     LocalPlayer = _identity?.State, DungeonEnergy = _dungeonEnergy.Snapshot(),
+                    RaidLayout = new { CapturedRosters = _raidRosterDiagnostics?.Records ?? 0,
+                        SavedRosters = _snapshot?.PartyRosters.Count ?? 0,
+                        ConfirmedParties = _snapshot is { } raid ? RaidPartyLayout.Read(raid).Count : 0 },
                     HiddenCube = _cube?.DiagnosticState, Hub = _hub?.DiagnosticState, PetTracker = _petTracker?.DiagnosticState, ItemAdvice = _itemAdvice?.DiagnosticState, ArcanaAdvice = _arcanaAdvice?.DiagnosticState, GenusAdvice = _genusAdvice?.DiagnosticState
                 });
                 try { File.WriteAllText(Path.Combine(UserSettings.DataDirectory, "session-status.json"), json); }
@@ -721,6 +757,7 @@ public partial class MainWindow : Window, IDisposable
         _hub?.Close(); _cube?.Dispose(); _itemAdvice?.Dispose(); _arcanaAdvice?.Dispose(); _genusAdvice?.Dispose();
         _petTracker?.Dispose();
         _timer.Stop(); _shopTimer.Stop(); _capture?.Dispose();
+        _raidRosterDiagnostics?.Dispose();
         _petMap?.Dispose();
         if (!_preview) _petStore.Save(_petProgress.Snapshot());
         _placementTimer.Stop(); PersistPlacement();

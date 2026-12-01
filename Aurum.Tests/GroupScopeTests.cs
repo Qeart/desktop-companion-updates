@@ -189,5 +189,21 @@ public class GroupScopeTests
         var events = new List<GameEvent>(); var parser = new PacketParser(GameData.Empty, events.Add); parser.Handle(Opcodes.PartyRoster, RosterWithVacancies());
         var roster = Assert.IsType<PartyRosterEvent>(Assert.Single(events)); Assert.True(roster.Complete); Assert.Equal(55u, roster.GroupId);
         Assert.Equal(new[] { "Self", "Friend" }, roster.Members.Select(m => m.Name));
+        Assert.Equal(new[] { 1, 5 }, roster.Members.Select(m => m.Slot));
+        Assert.Equal(12, roster.Capacity);
+    }
+    [Fact]
+    public void Roster_evidence_keeps_instance_and_wire_slots_without_interpreting_subgroups()
+    {
+        var body=RosterWithVacancies();
+        BitConverter.GetBytes(600081u).CopyTo(body,11);
+        PartyRosterEvent? tapped=null; byte[]? raw=null;
+        var parser=new PacketParser(GameData.Empty,_=>{});
+        parser.RosterTap=(roster,bytes)=>{tapped=roster;raw=bytes.ToArray();};
+        parser.Handle(Opcodes.PartyRoster,body);
+        Assert.NotNull(tapped); Assert.Equal(600081,tapped.MapId);
+        Assert.Equal(12,tapped.Capacity); Assert.Equal(new[]{1,5},tapped.Members.Select(m=>m.Slot));
+        Assert.NotEmpty(raw!); Assert.True(raw!.Length<=16384);
+        Assert.Equal(body.Take(raw.Length),raw);
     }
 }
