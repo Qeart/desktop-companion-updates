@@ -330,9 +330,13 @@ public partial class MainWindow : Window, IDisposable
     }
     private void ReflowColumns()
     {
-        var width = MeterScroll.ViewportWidth > 0 ? MeterScroll.ViewportWidth : Math.Max(1, Width - 12);
-        var chunks = _settings.MeterColumns && Rows.Count > 5 && width >= 600;
-        var maxAcross = Math.Max(1, (int)(width / 300));
+        // A compact row also fits without the optional total-damage column.
+        // Decide column count before subtracting the scrollbar: a previously
+        // long single list must not prevent switching to a layout that fits.
+        var availableWidth = MeterScroll.ActualWidth > 0 ? MeterScroll.ActualWidth : Math.Max(1, Width - 12);
+        var width = MeterScroll.ViewportWidth > 0 ? MeterScroll.ViewportWidth : availableWidth;
+        var maxAcross = Math.Max(1, (int)(availableWidth / 240));
+        var chunks = _settings.MeterColumns && Rows.Count > 5 && maxAcross > 1;
         var chunkSize = 5;
         if (chunks && MeterScroll.ViewportHeight > 0) {
             // Prefer five; use smaller ranking chunks only when that avoids a scrollbar.

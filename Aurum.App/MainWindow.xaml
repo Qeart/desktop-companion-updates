@@ -60,7 +60,7 @@
       <MenuItem Header="Historia walk…" Click="HistoryClick" />
       <MenuItem Header="Nowy pomiar" Click="ResetClick" />
       <Separator />
-      <MenuItem x:Name="MeterColumnsMenu" Header="Kolumny · do 5 osób" IsCheckable="True" Click="MeterColumnsClick" />
+      <MenuItem x:Name="MeterColumnsMenu" Header="Kolumny · do 5 osób" IsCheckable="True" Click="MeterColumnsClick" ToolTip="Automatyczny podział od około 500 px szerokości okna. Zakresy rankingu, do 5 osób w bloku." />
       <Separator />
       <MenuItem Header="Ukryj licznik · Ctrl+Shift+M" Click="HideClick" />
      </ContextMenu></Button.ContextMenu>

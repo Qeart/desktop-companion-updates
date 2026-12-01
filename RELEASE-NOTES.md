@@ -1,3 +1,10 @@
+# 0.2.16 — automatyczne kolumny w węższym liczniku
+
+- Dla więcej niż pięciu uczestników dwie kolumny rankingu mogą pojawić się już od około 500 px szerokości okna, zamiast wymagać ponad 600 px. Węższe kolumny korzystają z istniejącego kompaktowego wiersza; łączne obrażenia pozostają w podpowiedzi.
+- Poprzednia długa lista i jej pasek przewijania nie blokują przejścia do układu kolumn. Faktyczna szerokość obszaru widocznego nadal wyznacza szerokość wierszy.
+- Zachowane odstępy, nagłówek, wybór DPS/HEAL i przełącznik kolumn w menu. Etykiety oznaczają zakresy rankingu, bez przypisywania niepotwierdzonych podgrup raidu.
+- 501 testów silnika oraz dziewięć wariantów WPF z 5–24 uczestnikami. Sprawdzone dwie kolumny w węższym oknie, liczby bez obcięcia, zmiana szerokości po pojawieniu się przewijania i ręczny przełącznik układu.
+
 # 0.2.15 — ikony gry i zapis energii
 
 - Ikony klas z gry zastępują własne symbole Aurum. Współdzielone obrazy są wczytywane raz, poza odświeżaniem rankingu. Kolory pasków klas pozostają.
