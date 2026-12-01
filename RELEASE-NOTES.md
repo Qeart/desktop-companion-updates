@@ -1,3 +1,10 @@
+# 0.2.18 — przezroczystość, blokada kliknięć i menu Aurum
+
+- Ustawienia licznika w menu ⋮, menu głównym Aurum i zasobniku. Suwak przezroczystości tła 0–90%, podgląd na żywo i zapamiętywanie; tekst i wyniki pozostają nieprzygaszone.
+- Mała kłódka przed energią blokuje interakcję z licznikiem i przepuszcza wejście do okna pod nim. Osobna mała powierzchnia odblokowania pozostaje klikalna; dodatkowo Ctrl+Shift+L i opcja w zasobniku. Stan jest zapamiętywany. Bez dużego przycisku blokady w ustawieniach.
+- Własne ciemne menu WPF ze złotymi akcentami, bez systemowego jasnego pola ikon i checkboxa. Zachowane historia, reset, party/ranking i limit energii.
+- Sprawdzone natywne wskazywanie okna innego procesu pod zablokowanym panelem, kłódka, przenoszenie, ukrycie/pokazanie, odblokowanie, start z blokadą i przezroczystość ograniczona do tła. Szczegóły: METER-APPEARANCE.md.
+
 # 0.2.17 — skład party i historia
 
 - Zachowanie klucza party, slotów, pojemności i instancji z istniejącego czytnika listy składu. Historia wersji 2 zapisuje te informacje razem z walką, zamiast używać składu z innej, późniejszej sesji.

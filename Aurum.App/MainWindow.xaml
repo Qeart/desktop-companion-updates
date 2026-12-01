@@ -55,10 +55,11 @@
      <TextBlock.ToolTip><ToolTip><StackPanel><TextBlock x:Name="GroupRateCaption" Text="PARTY DPS" FontWeight="SemiBold" /><TextBlock Text="Łączny wynik śledzonych uczestników / wspólny czas walki.&#10;Party lub force; solo — Twój wynik." /></StackPanel></ToolTip></TextBlock.ToolTip>
     </TextBlock>
     <TextBlock x:Name="ClockLabel" Grid.Column="4" Text="00:00" FontSize="10" Foreground="{StaticResource Muted}" FontFamily="Consolas" VerticalAlignment="Center" Margin="0,0,4,0" />
-    <Button Grid.Column="5" Content="⋮" Click="MeterMenuClick" Style="{StaticResource MeterToolButton}" ToolTip="Historia, nowy pomiar i układ" FontSize="13">
+    <Button x:Name="MeterMenuButton" Grid.Column="5" Content="⋮" Click="MeterMenuClick" Style="{StaticResource MeterToolButton}" ToolTip="Historia, ustawienia i układ" FontSize="13">
      <Button.ContextMenu><ContextMenu Background="#13161B" Foreground="#EEE4D0" BorderBrush="#79623A" FontSize="11">
       <MenuItem Header="Historia walk…" Click="HistoryClick" />
       <MenuItem Header="Nowy pomiar" Click="ResetClick" />
+      <MenuItem Header="Ustawienia licznika…" Click="MeterSettingsClick" />
       <Separator />
       <MenuItem x:Name="MeterColumnsMenu" Header="Kolumny party / rankingu" IsCheckable="True" Click="MeterColumnsClick" ToolTip="Potwierdzone party osobno; przy braku danych podpisany ranking. Dwie kolumny od około 500 px szerokości okna." />
       <Separator />
@@ -84,7 +85,11 @@
     </ScrollViewer>
     <TextBlock x:Name="EmptyLabel" Text="Dane pojawią się podczas walki." Foreground="{StaticResource Muted}" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="260" TextAlignment="Center" />
    </Grid>
-   <StackPanel x:Name="DungeonEnergyFooter" Grid.Row="2" Orientation="Horizontal" Background="Transparent" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="3,0,0,0" ToolTipService.InitialShowDelay="250">
+   <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="3,0,0,0">
+    <Button x:Name="MeterLockButton" Click="MeterLockClick" Width="16" Height="16" Padding="2" Margin="0,0,5,0" BorderThickness="0" Background="Transparent" ToolTip="Zablokuj licznik · kliknięcia do gry&#10;Ctrl+Shift+L">
+     <Path x:Name="MeterLockGlyph" Data="M4,7 L4,4 A4,4 0 0 1 12,4 M3,7 L13,7 13,16 3,16 Z M8,10 L8,13" Stroke="{StaticResource Gold}" StrokeThickness="1.5" Stretch="Uniform" />
+    </Button>
+   <StackPanel x:Name="DungeonEnergyFooter" Orientation="Horizontal" Background="Transparent" VerticalAlignment="Center" HorizontalAlignment="Left" ToolTipService.InitialShowDelay="250">
     <StackPanel.ContextMenu><ContextMenu Opened="EnergyMenuOpened" Background="#13161B" Foreground="#EEE4D0" BorderBrush="#79623A" FontSize="11">
      <MenuItem Header="Limit podstawowej energii" IsEnabled="False" />
      <MenuItem x:Name="EnergyCap840" Header="840" Tag="840" IsCheckable="True" Click="EnergyCapClick" />
@@ -93,6 +98,7 @@
     </ContextMenu></StackPanel.ContextMenu>
     <Image x:Name="DungeonEnergyIcon" Width="14" Height="14" Margin="0,0,4,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" />
     <TextBlock x:Name="DungeonEnergyLabel" FontSize="10" FontWeight="SemiBold" Foreground="#FFFFFF" VerticalAlignment="Center"><Run x:Name="EnergyBasic" Text="—"/><Run x:Name="EnergyCharged" Foreground="#23D4EE"/><Run x:Name="EnergyLimit"/></TextBlock>
+   </StackPanel>
    </StackPanel>
   </Grid>
  </Border>

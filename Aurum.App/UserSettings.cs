@@ -12,6 +12,8 @@ public sealed class UserSettings
     public double Height { get; set; } = 470;
     public bool HealMode { get; set; }
     public bool MeterColumns { get; set; } = true;
+    public double MeterBackgroundOpacity { get; set; } = .88;
+    public bool MeterClickThrough { get; set; }
     // Optional manual account setting; resource packets do not establish membership/capacity.
     public int? DungeonEnergyBasicCap { get; set; }
     public string CaptureBackend { get; set; } = "Pktmon";

@@ -2,6 +2,50 @@
  <Application.Resources>
   <SolidColorBrush x:Key="Gold" Color="#E6BE6A" />
   <SolidColorBrush x:Key="Muted" Color="#9A9387" />
+  <Style TargetType="ContextMenu">
+   <Setter Property="Background" Value="#F714171C" /><Setter Property="Foreground" Value="#F4EDDF" />
+   <Setter Property="BorderBrush" Value="#806638" /><Setter Property="BorderThickness" Value="1" />
+   <Setter Property="FontFamily" Value="Segoe UI" /><Setter Property="FontSize" Value="11" /><Setter Property="MinWidth" Value="220" />
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ContextMenu">
+    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="5">
+     <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle" />
+    </Border>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="MenuItem">
+   <Setter Property="Foreground" Value="#EEE6D7" /><Setter Property="Padding" Value="8,7" /><Setter Property="Background" Value="Transparent" />
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="MenuItem">
+    <Border x:Name="ItemBody" Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="20" /><ColumnDefinition /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="10" /></Grid.ColumnDefinitions>
+      <Path x:Name="Check" Data="M1,6 L5,10 12,1" Width="11" Height="10" Stretch="Uniform" Stroke="#E6BE6A" StrokeThickness="1.7" Visibility="Collapsed" VerticalAlignment="Center" />
+      <ContentPresenter Grid.Column="1" ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center" />
+      <TextBlock Grid.Column="2" Text="{TemplateBinding InputGestureText}" Foreground="#9A9387" Margin="12,0,0,0" VerticalAlignment="Center" />
+      <Path x:Name="Arrow" Grid.Column="3" Data="M0,0 L4,4 0,8" Stroke="#E6BE6A" StrokeThickness="1.2" Visibility="Collapsed" VerticalAlignment="Center" />
+      <Popup x:Name="PART_Popup" Grid.Column="1" Placement="Right" IsOpen="{TemplateBinding IsSubmenuOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+       <Border Background="#F714171C" BorderBrush="#806638" BorderThickness="1" CornerRadius="8" Padding="5"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle" /></Border>
+      </Popup>
+     </Grid>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="ItemBody" Property="Background" Value="#30302A" /><Setter Property="Foreground" Value="#FFD782" /></Trigger>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="Check" Property="Visibility" Value="Visible" /></Trigger>
+     <Trigger Property="HasItems" Value="True"><Setter TargetName="Arrow" Property="Visibility" Value="Visible" /></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ItemBody" Property="Opacity" Value="0.45" /></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Separator"><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Separator"><Border Height="1" Background="#493E2B" Margin="10,4" /></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator" BasedOn="{StaticResource {x:Type Separator}}" />
+  <Style x:Key="AurumSlider" TargetType="Slider">
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+    <Grid Height="22"><Track x:Name="PART_Track" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+     <Track.DecreaseRepeatButton><RepeatButton Command="{x:Static Slider.DecreaseLarge}" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Height="3" Background="#A58950" CornerRadius="1" /></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
+     <Track.Thumb><Thumb Width="12" Height="12"><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Fill="#E6BE6A" Stroke="#FFDEA0" StrokeThickness="1" /></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+     <Track.IncreaseRepeatButton><RepeatButton Command="{x:Static Slider.IncreaseLarge}" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Height="3" Background="#3E3B33" CornerRadius="1" /></ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseRepeatButton>
+    </Track></Grid>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
   <Style x:Key="AurumScrollTrackButton" TargetType="RepeatButton">
    <Setter Property="Focusable" Value="False" />
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent" /></ControlTemplate></Setter.Value></Setter>

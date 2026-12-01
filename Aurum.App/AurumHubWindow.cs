@@ -14,7 +14,7 @@ using Path = System.Windows.Shapes.Path;
 
 namespace Aurum;
 
-internal enum HubCommand { Meter, Map, Cube, Souls, Shop, ItemAdvice, Updates, PetTracker }
+internal enum HubCommand { Meter, Map, Cube, Souls, Shop, ItemAdvice, Updates, PetTracker, MeterSettings }
 internal sealed record HubState(bool MeterVisible, bool MapVisible, bool CubeEnabled, bool SoulsEnabled, bool ShopEnabled, string CubeStatus,
     bool ItemAdviceEnabled = true, string UpdateStatus = "Sprawdź dostępną wersję", bool UpdateAvailable = false,
     string MeterStatus = "Licznik walki party i force", bool PetTrackerVisible = false);
@@ -30,7 +30,7 @@ internal sealed class AurumOrbVisual : FrameworkElement
 
 internal sealed class AurumHubWindow : Window
 {
-    private const double OrbSize = 64, PanelWidth = 290, PanelHeight = 558, Gap = 10;
+    private const double OrbSize = 64, PanelWidth = 290, PanelHeight = 614, Gap = 10;
     private readonly Canvas _canvas = new();
     private readonly AurumOrbVisual _orbVisual = new() { Width = 64, Height = 64 };
     private readonly Border _orb;
@@ -94,6 +94,7 @@ internal sealed class AurumHubWindow : Window
         close.Click += (_, _) => SetExpanded(false); Grid.SetColumn(close, 1); header.Children.Add(close); body.Children.Add(header);
         body.Children.Add(new Border { Height = 1, Background = PetAppearance.Ink("#4F422C"), Margin = new Thickness(0, 7, 0, 7) });
         AddRow(body, HubCommand.Meter, "DPS / HEAL", "Licznik walki party i force", false, "M2,20 L2,12 M8,20 L8,4 M14,20 L14,9 M20,20 L20,1");
+        AddRow(body, HubCommand.MeterSettings, "Ustawienia licznika", "Przezroczystość · blokada kliknięć", false, "M2,5 L22,5 M2,12 L22,12 M2,20 L22,20 M7,2 L7,8 M17,9 L17,15 M10,17 L10,23");
         AddRow(body, HubCommand.Map, "Mapa petów", "Występowanie i Twoja kolekcja", false, "M1,4 L7,1 L14,4 L21,1 L21,18 L14,21 L7,18 L1,21 Z M7,1 L7,18 M14,4 L14,21");
         AddRow(body, HubCommand.PetTracker, "Tracker petów", "Poniżej MAX lub własna lista", false, "M2,3 L7,3 L7,8 L2,8 Z M11,5 L22,5 M2,12 L7,12 L7,17 L2,17 Z M11,14 L22,14 M2,21 L7,21 M11,23 L22,23");
         AddRow(body, HubCommand.ItemAdvice, "BiS sprzętu, arkan i petów", "Sprzęt: Ctrl · Arkana / Genus: auto", true, "M12,1 L21,5 L21,13 C21,18 17,22 12,25 C7,22 3,18 3,13 L3,5 Z M7,12 L11,16 L17,8");
@@ -121,7 +122,7 @@ internal sealed class AurumHubWindow : Window
         var button = new Button { Content = grid, Height = 52, Margin = new Thickness(0, 2, 0, 2), Padding = new Thickness(5, 0, 6, 0),
             Background = Brushes.Transparent, BorderBrush = Brushes.Transparent, Template = RowTemplate, HorizontalContentAlignment = HorizontalAlignment.Stretch, Focusable = false, Cursor = Cursors.Hand };
         AutomationProperties.SetName(button, title);
-        button.Click += (_, _) => { _command(command); RefreshState(); if (command is HubCommand.Meter or HubCommand.Map or HubCommand.Updates or HubCommand.PetTracker) SetExpanded(false); };
+        button.Click += (_, _) => { _command(command); RefreshState(); if (command is HubCommand.Meter or HubCommand.Map or HubCommand.Updates or HubCommand.PetTracker or HubCommand.MeterSettings) SetExpanded(false); };
         parent.Children.Add(button); _rows[command] = (detail, action, state);
     }
     private static FrameworkElement Switch(bool enabled)
@@ -137,6 +138,7 @@ internal sealed class AurumHubWindow : Window
         var state = _state(); if (state == _lastState) return; _lastState = state;
         if (IsVisible && _handle != 0) Native.SetWindowPos(_handle, -1, 0, 0, 0, 0, 0x13);
         _rows[HubCommand.Meter].Action!.Text = state.MeterVisible ? "UKRYJ" : "OTWÓRZ";
+        _rows[HubCommand.MeterSettings].Action!.Text = "OTWÓRZ";
         _rows[HubCommand.Meter].Description.Text = state.MeterStatus;
         _rows[HubCommand.Meter].Description.ToolTip = state.MeterStatus;
         _rows[HubCommand.Updates].Action!.Text = state.UpdateAvailable ? "NOWA" : "OTWÓRZ";

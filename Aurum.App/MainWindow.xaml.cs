@@ -36,6 +36,9 @@ public partial class MainWindow : Window, IDisposable
     private readonly CombatTracker _tracker;
     private readonly DungeonEnergyTracker _dungeonEnergy = new();
     private RaidRosterDiagnostics? _raidRosterDiagnostics;
+    private MeterInteractionController? _meterInteraction;
+    private MeterAppearanceWindow? _meterAppearance;
+    private System.Windows.Forms.ToolStripMenuItem? _meterLockMenu;
     private readonly LocalPlayerResolver? _identity;
     private readonly KnownCharacterStore? _characters;
     private int _savedCharacterVersion;
@@ -124,6 +127,9 @@ public partial class MainWindow : Window, IDisposable
         }
         InitializeComponent(); DataContext = this; MeterBrand.Source = AurumBrand.Image;
         DungeonEnergyIcon.Source = ClassEmblems.EnergyIcon;
+        _meterInteraction = new MeterInteractionController(this, MeterLockButton, () => SetMeterLocked(false));
+        ApplyMeterAppearance(); ApplyMeterLock();
+        Loaded += (_,_) => ApplyMeterLock();
         MeterColumnsMenu.IsChecked = _settings.MeterColumns;
         MeterScroll.SizeChanged += (_, _) => ReflowColumns();
         MeterScroll.ScrollChanged += (_, e) => { if (e.ViewportWidthChange != 0 || e.ViewportHeightChange != 0) ReflowColumns(); };
@@ -145,6 +151,7 @@ public partial class MainWindow : Window, IDisposable
                 Native.RegisterHotKey(_hwnd, 4, 2 | 4 | 0x4000, 0x48);
                 Native.RegisterHotKey(_hwnd, 5, 2 | 4 | 0x4000, 0x41);
                 Native.RegisterHotKey(_hwnd, 6, 2 | 4 | 0x4000, 0x54);
+                Native.RegisterHotKey(_hwnd, 7, 2 | 4 | 0x4000, 0x4C);
                 HwndSource.FromHwnd(_hwnd)?.AddHook((nint hwnd, int msg, nint w, nint l, ref bool handled) =>
                 {
                     if (msg == 0x0312 && w == 1) { ToggleVisible(); handled = true; }
@@ -153,6 +160,7 @@ public partial class MainWindow : Window, IDisposable
                     if (msg == 0x0312 && w == 4) { HubAction(HubCommand.Cube); handled = true; }
                     if (msg == 0x0312 && w == 5) { _hub?.ToggleMenu(); handled = true; }
                     if (msg == 0x0312 && w == 6) { TogglePetTracker(); handled = true; }
+                    if (msg == 0x0312 && w == 7) { SetMeterLocked(!_settings.MeterClickThrough); handled = true; }
                     return 0;
                 });
             }
@@ -198,6 +206,10 @@ public partial class MainWindow : Window, IDisposable
             _tray.ContextMenuStrip.Items.Add("Pokaż / ukryj (Ctrl+Shift+M)", null, (_, _) => ToggleVisible());
             _tray.ContextMenuStrip.Items.Add("DPS", null, (_, _) => SetMode(false));
             _tray.ContextMenuStrip.Items.Add("HEAL", null, (_, _) => SetMode(true));
+            _tray.ContextMenuStrip.Items.Add("Ustawienia licznika…", null, (_,_) => OpenMeterSettings());
+            _meterLockMenu = new System.Windows.Forms.ToolStripMenuItem("Zablokuj licznik · kliknięcia do gry") { CheckOnClick = true, Checked = _settings.MeterClickThrough };
+            _meterLockMenu.CheckedChanged += (_,_) => { if (_meterLockMenu.Checked != _settings.MeterClickThrough) SetMeterLocked(_meterLockMenu.Checked); };
+            _tray.ContextMenuStrip.Items.Add(_meterLockMenu);
             _tray.ContextMenuStrip.Items.Add("Źródło danych: " + _backend).Enabled = false;
             var petsToggle = new System.Windows.Forms.ToolStripMenuItem("Postęp petów po zabiciu")
                 { Checked = _settings.ShowPetProgress, CheckOnClick = true };
@@ -313,6 +325,45 @@ public partial class MainWindow : Window, IDisposable
         if (sender is not Button { ContextMenu: { } menu } button) return;
         menu.PlacementTarget = button; menu.Placement = PlacementMode.Bottom; menu.IsOpen = true;
     }
+    private void MeterSettingsClick(object sender, RoutedEventArgs e) => OpenMeterSettings();
+    private void MeterLockClick(object sender, RoutedEventArgs e) => SetMeterLocked(!_settings.MeterClickThrough);
+    private void ApplyMeterAppearance()
+    {
+        var opacity = double.IsFinite(_settings.MeterBackgroundOpacity) ? Math.Clamp(_settings.MeterBackgroundOpacity,.1,1) : .88;
+        _settings.MeterBackgroundOpacity = opacity;
+        var background = new SolidColorBrush(Color.FromArgb((byte)Math.Round(opacity*255),16,18,21)); background.Freeze();
+        Frame.Background = background;
+    }
+    private void ApplyMeterLock()
+    {
+        var locked = _settings.MeterClickThrough;
+        if (locked) {
+            EndHeaderDrag();
+            MeterMenuButton.ContextMenu.IsOpen = false;
+            DungeonEnergyFooter.ContextMenu.IsOpen = false;
+        }
+        Frame.IsHitTestVisible = !locked;
+        ToolTipService.SetIsEnabled(Frame,!locked);
+        _meterInteraction?.SetLocked(locked);
+        if (_meterLockMenu != null) _meterLockMenu.Checked = locked;
+        _meterAppearance?.RefreshState();
+    }
+    private void SetMeterLocked(bool locked)
+    {
+        _settings.MeterClickThrough = locked; ApplyMeterLock();
+        if (!_preview) _settings.Save();
+    }
+    private void OpenMeterSettings()
+    {
+        if (_meterAppearance is { } existing) { if (!existing.IsVisible) existing.Show(); existing.Activate(); return; }
+        _meterAppearance = new MeterAppearanceWindow(_settings, () => { ApplyMeterAppearance(); SavePlacement(); }) { Owner = this };
+        _meterAppearance.Left = Math.Clamp(Left + Width + 10, SystemParameters.VirtualScreenLeft,
+            Math.Max(SystemParameters.VirtualScreenLeft,SystemParameters.VirtualScreenLeft+SystemParameters.VirtualScreenWidth-_meterAppearance.Width));
+        _meterAppearance.Top = Math.Clamp(Top, SystemParameters.VirtualScreenTop,
+            Math.Max(SystemParameters.VirtualScreenTop,SystemParameters.VirtualScreenTop+SystemParameters.VirtualScreenHeight-340));
+        _meterAppearance.Closed += (_,_) => { _meterAppearance = null; if (!_preview) PersistPlacement(); };
+        _meterAppearance.Show();
+    }
     private void MeterColumnsClick(object sender, RoutedEventArgs e)
     {
         _settings.MeterColumns = MeterColumnsMenu.IsChecked;
@@ -422,6 +473,7 @@ public partial class MainWindow : Window, IDisposable
                     RaidLayout = new { CapturedRosters = _raidRosterDiagnostics?.Records ?? 0,
                         SavedRosters = _snapshot?.PartyRosters.Count ?? 0,
                         ConfirmedParties = _snapshot is { } raid ? RaidPartyLayout.Read(raid).Count : 0 },
+                    MeterAppearance = new { _settings.MeterBackgroundOpacity, _settings.MeterClickThrough },
                     HiddenCube = _cube?.DiagnosticState, Hub = _hub?.DiagnosticState, PetTracker = _petTracker?.DiagnosticState, ItemAdvice = _itemAdvice?.DiagnosticState, ArcanaAdvice = _arcanaAdvice?.DiagnosticState, GenusAdvice = _genusAdvice?.DiagnosticState
                 });
                 try { File.WriteAllText(Path.Combine(UserSettings.DataDirectory, "session-status.json"), json); }
@@ -753,6 +805,7 @@ public partial class MainWindow : Window, IDisposable
     public void Dispose()
     {
         if (_disposed) return; _disposed = true;
+        _meterAppearance?.Close(); _meterInteraction?.Dispose();
         _updateTimer.Stop(); _updateNotice?.Close(); _updatesWindow?.Close(); _updates?.Dispose();
         _hub?.Close(); _cube?.Dispose(); _itemAdvice?.Dispose(); _arcanaAdvice?.Dispose(); _genusAdvice?.Dispose();
         _petTracker?.Dispose();
@@ -772,6 +825,7 @@ public partial class MainWindow : Window, IDisposable
         if (_hwnd != 0) Native.UnregisterHotKey(_hwnd, 4);
         if (_hwnd != 0) Native.UnregisterHotKey(_hwnd, 5);
         if (_hwnd != 0) Native.UnregisterHotKey(_hwnd, 6);
+        if (_hwnd != 0) Native.UnregisterHotKey(_hwnd, 7);
         _details?.Close();
         _petToast?.Close();
         _shopPets?.Stop(); _shopPets?.Close();
@@ -787,6 +841,7 @@ public partial class MainWindow : Window, IDisposable
         {
             case HubCommand.PetTracker: TogglePetTracker(); break;
             case HubCommand.Updates: OpenUpdates(); break;
+            case HubCommand.MeterSettings: OpenMeterSettings(); break;
             case HubCommand.Meter: ToggleVisible(); break;
             case HubCommand.Map:
                 if (!_settings.ShowPetMap && _mapMenu != null) _mapMenu.Checked = true;
