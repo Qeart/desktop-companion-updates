@@ -18,6 +18,14 @@ public sealed class CombatTracker
     private bool _viewCleared;
     private readonly GroupMembership _group = new();
     private readonly Dictionary<uint, PartyRosterEvent> _partyRosters = [];
+    private long _ignoredDummyDeaths, _ignoredDummyHpResets, _ignoredDummyBattleExits;
+    public object TrainingState { get { lock (_gate) return new {
+        EncounterId = _current?.Id, IsActive = _current?.IsActive == true, EndReason = _current?.Reason.ToString(),
+        IsTraining = _current is { } current && IsTrainingEncounter(current),
+        TargetCode = _current?.BossCode, TotalDamage = _current?.TotalDamage,
+        CombatMs = _current?.CombatMs, LastDamageMs = _current?.LastDamageMs,
+        IgnoredDeaths = _ignoredDummyDeaths, IgnoredHpResets = _ignoredDummyHpResets, IgnoredBattleExits = _ignoredDummyBattleExits
+    }; } }
     private readonly List<GameEvent> _pendingGroupSummons = [];
     public object GroupState { get { lock (_gate) return new { GroupOnly = Options.GroupOnly, SelfKnown = _entities.SelfId != null,
         NamedMembers = _group.NamedMembers, MembershipSource = InDungeon ? "DungeonParticipants" : "OwnRoster", MapId = _entities.MapId,
@@ -272,7 +280,9 @@ public sealed class CombatTracker
         if (Options.GroupOnly && !IsGroupSource(source, d.TimeMs)) { KeepPendingSummon(d, source); return; }
 
         var npc = _entities.UpsertNpc(target);
-        if (npc.Hp == 0) return; // trailing DoT ticks on a corpse must not open a new segment after the kill
+        if (npc.Hp == 0 && !npc.IsDummy) return; // a dummy's synthetic death does not make it an ordinary corpse
+        if (_current is { IsActive: true } training && IsTrainingEncounter(training) && !npc.IsDummy)
+            Finish(EncounterEndReason.Idle, training.LastDamageMs); // do not mix practice with a real fight
 
         if (Options.TargetMode == TargetMode.BossOnly)
         {
@@ -284,7 +294,7 @@ public sealed class CombatTracker
         if (_current is not { IsActive: true }) StartEncounter(d.TimeMs);
         var enc = _current!;
 
-        if (npc.IsBoss && (enc.BossId is null || !IsAlive(enc.BossId.Value))) SetBoss(enc, npc, d.TimeMs);
+        if (npc.IsBoss && (enc.BossId is null || enc.BossId != npc.ActorId && !IsAlive(enc.BossId.Value))) SetBoss(enc, npc, d.TimeMs);
 
         var c = GetCombatant(enc, source);
         if (c.Class == GameClass.Unknown && (d.Flags & HitFlags.Dot) == 0)
@@ -347,7 +357,7 @@ public sealed class CombatTracker
         // A cached boss is only an assumption: an HP pool that does not fit it means the id now belongs to another NPC.
         if (npc.FromCache && npc.MaxHp > 0 && (e.CurrentHp > npc.MaxHp || (e.MaxHp > 0 && e.MaxHp != npc.MaxHp)))
             npc = _entities.ForgetNpc(e.ActorId);
-        if (e.CurrentHp <= 0 && npc.Hp > 0)
+        if (e.CurrentHp <= 0 && npc.Hp > 0 && !npc.IsDummy)
         {
             EndBossLimit(e.ActorId);
             NoticeBoss(npc, BossNoticeKind.Killed, e.TimeMs);
@@ -363,8 +373,13 @@ public sealed class CombatTracker
         if (enc.BossId is null && npc.IsBoss && enc.DamageByTarget.ContainsKey(e.ActorId)) SetBoss(enc, npc, e.TimeMs);
         if (enc.BossId != e.ActorId) return;
 
-        enc.BossKillTime.Observe(e.TimeMs, e.CurrentHp);
         RefreshBoss(enc, npc);
+        if (npc.IsDummy) {
+            if (e.CurrentHp <= 0 || enc.BossHp >= 0 && e.CurrentHp > enc.BossHp) _ignoredDummyHpResets++;
+            enc.BossHp = e.CurrentHp; enc.BossKillTime.Clear();
+            return; // regeneration and zero HP are target mechanics, not the end of training
+        }
+        enc.BossKillTime.Observe(e.TimeMs, e.CurrentHp);
         if (enc.BossRefHp < 0 && e.CurrentHp > 0) SetBossReference(enc, e.CurrentHp);
         enc.BossHp = e.CurrentHp;
         if (e.CurrentHp < enc.BossLowestHp) enc.BossLowestHp = e.CurrentHp;
@@ -383,6 +398,13 @@ public sealed class CombatTracker
     {
         EndBossLimit(e.ActorId);
         if (!_entities.TryGetNpc(e.ActorId, out var npc)) return;
+        if (npc.IsDummy) {
+            npc.Hp = 0; npc.HpAtMs = e.TimeMs;
+            if (_current is { IsActive: true } training && training.BossId == e.ActorId) {
+                _ignoredDummyDeaths++; training.BossHp = 0; training.BossKillTime.Clear();
+            }
+            return;
+        }
         if (npc.Hp != 0)
         {
             NoticeBoss(npc, e.AlreadyDead ? BossNoticeKind.SeenDead : BossNoticeKind.Killed, e.TimeMs);
@@ -402,6 +424,10 @@ public sealed class CombatTracker
         if (_entities.IsPlayerLike(e.ActorId)) return;
         var npc = _entities.UpsertNpc(e.ActorId);
         npc.InCombat = e.InCombat;
+        if (npc.IsDummy) {
+            if (!e.InCombat && _current is { IsActive: true } training && training.BossId == e.ActorId) _ignoredDummyBattleExits++;
+            return;
+        }
         if (!e.InCombat) EndBossLimit(e.ActorId); // a wipe or a reset: no clock runs any more
         if (e.InCombat || _current is not { IsActive: true } enc || enc.BossId != e.ActorId) return;
 
@@ -623,11 +649,13 @@ public sealed class CombatTracker
         (_current is { IsActive: true } enc && enc.DamageByTarget.ContainsKey(id));
 
     private bool IsAlive(uint npcId) => !_entities.TryGetNpc(npcId, out var n) || n.Hp != 0;
+    private bool IsTrainingEncounter(Encounter encounter) =>
+        _data.Npcs.TryGetValue(encounter.BossCode, out var target) && target.IsDummy;
 
     private void SetBoss(Encounter enc, NpcInfo npc, long timeMs)
     {
         enc.BossKillTime.Clear();
-        if (npc.Hp >= 0 && npc.HpAtMs > 0 && timeMs - npc.HpAtMs is >= 0 and <= BossHpFreshMs)
+        if (!npc.IsDummy && npc.Hp >= 0 && npc.HpAtMs > 0 && timeMs - npc.HpAtMs is >= 0 and <= BossHpFreshMs)
             enc.BossKillTime.Observe(npc.HpAtMs, npc.Hp);
         enc.BossId = npc.ActorId;
         enc.BossHp = npc.Hp;
@@ -715,7 +743,7 @@ public sealed class CombatTracker
     {
         if (_current is not { IsActive: true } enc) return;
         var bossAlive = enc.BossId is { } b && IsAlive(b);
-        var timeout = bossAlive ? Options.BossIdleTimeoutMs : Options.IdleTimeoutMs;
+        var timeout = bossAlive || IsTrainingEncounter(enc) ? Options.BossIdleTimeoutMs : Options.IdleTimeoutMs;
         if (nowMs - enc.LastDamageMs > timeout) Finish(EncounterEndReason.Idle, enc.LastDamageMs);
     }
 
@@ -916,7 +944,7 @@ public sealed class CombatTracker
             enc.Id, Title(enc), enc.Zone, ToTime(enc.StartMs), enc.ClockMs(nowMs), combatMs, enc.IsActive, enc.Reason,
             enc.TotalDamage, enc.TotalDamage / seconds, boss, rows, MainTargetCode(enc),
             enc.Attackers.Count + rows.Count(r => !r.IsUnknownSummons && !enc.Attackers.Contains(r.ActorId)))
-        { KillEstimate = enc.IsActive ? enc.BossKillTime.Estimate(nowMs) : null,
+        { KillEstimate = enc.IsActive && !IsTrainingEncounter(enc) ? enc.BossKillTime.Estimate(nowMs) : null,
             MapId = enc.MapId, OwnPartyKey = enc.OwnPartyKey, PartyRosters = enc.PartyRosters.Values.ToArray() };
     }
 

@@ -471,6 +471,7 @@ public partial class MainWindow : Window, IDisposable
                     PlayerPosition = _playerPosition.Snapshot(), PlayerScope = _tracker.InDungeon ? "DungeonParticipants" : "PartyOrForce", Group = _tracker.GroupState,
                     PositionTracking = _playerPosition.Diagnostics(now), CaptureDiagnostics = (_capture as PktmonCapture)?.Statistics(),
                     LocalPlayer = _identity?.State, DungeonEnergy = _dungeonEnergy.Snapshot(),
+                    Training = _tracker.TrainingState,
                     RaidLayout = new { CapturedRosters = _raidRosterDiagnostics?.Records ?? 0,
                         SavedRosters = _snapshot?.PartyRosters.Count ?? 0,
                         ConfirmedParties = _snapshot is { } raid ? RaidPartyLayout.Read(raid).Count : 0 },

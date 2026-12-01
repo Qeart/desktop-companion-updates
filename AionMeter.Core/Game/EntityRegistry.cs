@@ -308,8 +308,8 @@ public sealed class EntityRegistry
         SelfId, MapId,
         _players.Values.Where(p => p.Name.Length > 0)
             .Select(p => new CachedPlayer(p.ActorId, p.Name, p.Class, p.ServerId, p.GearScore, p.CombatPower)).ToList(),
-        // Living bosses the server described; a max HP only guessed from current HP is no better than nothing.
-        _npcs.Values.Where(n => n.IsBoss && n.Hp != 0 && (n.NpcCode != 0 || n.MaxHpKnown))
+        // Living bosses and known training targets, whose zero HP can be a synthetic reset.
+        _npcs.Values.Where(n => n.IsBoss && (n.Hp != 0 || n.IsDummy) && (n.NpcCode != 0 || n.MaxHpKnown))
             .Take(64)
             .Select(n => new CachedNpc(n.ActorId, n.NpcCode, n.MaxHpKnown ? n.MaxHp : 0))
             .ToList());

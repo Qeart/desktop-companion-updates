@@ -1,3 +1,10 @@
+# 0.2.19 — ciągły pomiar na manekinach
+
+- Cele oznaczone w katalogu jako manekiny nie kończą pomiaru po komunikacie śmierci, zerowym HP, odnowieniu HP ani wyjściu celu z walki. Kolejne uderzenia i DoT pozostają w tej samej sesji, również po zastąpieniu obiektu nowym rozpoznanym manekinem.
+- Zachowane obrażenia, wspólny czas, DPS uczestników i leczenie. Ręczny reset działa; bezczynność używa dłuższego limitu, domyślnie 30 s. Atak na zwykłego przeciwnika zamyka trening i rozpoczyna oddzielny pomiar.
+- Zwykli przeciwnicy nadal kończą walkę na śmierci; martwe zwykłe cele nie dopisują późniejszych DoT. Dla manekinów nie wyświetlamy przewidywania zabicia. Ich rozpoznanie może pozostać w cache mimo technicznego HP 0.
+- 526 testów, w tym dziesięć scenariuszy treningowych; dziewięć z nich odtwarzało błąd na poprzednim kodzie. Diagnostyka sesji zawiera identyfikator pomiaru oraz liczniki zignorowanych zdarzeń manekina. Sprawdzenie aktualnych pakietów gry pozostaje do wykonania przed publikacją.
+
 # 0.2.18 — przezroczystość, blokada kliknięć i menu Aurum
 
 - Ustawienia licznika w menu ⋮, menu głównym Aurum i zasobniku. Suwak przezroczystości tła 0–90%, podgląd na żywo i zapamiętywanie; tekst i wyniki pozostają nieprzygaszone.
