@@ -341,6 +341,7 @@ public partial class MainWindow : Window, IDisposable
             EndHeaderDrag();
             MeterMenuButton.ContextMenu.IsOpen = false;
             DungeonEnergyFooter.ContextMenu.IsOpen = false;
+            if (Mouse.Captured is DependencyObject captured && Window.GetWindow(captured) == this) Mouse.Capture(null);
         }
         Frame.IsHitTestVisible = !locked;
         ToolTipService.SetIsEnabled(Frame,!locked);
