@@ -394,11 +394,12 @@ public partial class MainWindow : Window, IDisposable
         var availableWidth = MeterScroll.ActualWidth > 0 ? MeterScroll.ActualWidth : Math.Max(1, Width - 12);
         var width = MeterScroll.ViewportWidth > 0 ? MeterScroll.ViewportWidth : availableWidth;
         var maxAcross = Math.Max(1, (int)(availableWidth / 240));
-        if (_settings.MeterColumns && Rows.Count > 5 && _snapshot is { } partySnapshot &&
-            RaidPartyLayout.Read(partySnapshot) is { Count: > 0 } parties)
+        if (_settings.MeterColumns && Rows.Count > 0 && _snapshot is { } partySnapshot &&
+            RaidPartyLayout.Read(partySnapshot) is { Count: > 0 } parties &&
+            (Rows.Count > 5 || parties.Count > 1 || parties[0].Number > 1))
         {
-            var groups = parties.Select((party, index) => new {
-                Caption = $"Party {index + 1}" + (party.IsOwn ? " · Ty" : ""),
+            var groups = parties.Select(party => new {
+                Caption = $"Party {party.Number}" + (party.IsOwn ? " · Ty" : ""),
                 Rows = Rows.Where(r => party.Actors.Contains(r.ActorId)).ToArray()
             }).Where(g => g.Rows.Length > 0).ToList();
             var known = parties.SelectMany(p => p.Actors).ToHashSet();
@@ -417,7 +418,7 @@ public partial class MainWindow : Window, IDisposable
             Columns.Clear();
             foreach (var group in groups) Columns.Add(new(group.Rows, 1, true, group.Caption,
                 group.Caption == "Nieustalone party" ? "Brak potwierdzonego przypisania tych uczestników do party." :
-                "Skład z potwierdzonej listy party. Wewnątrz: kolejność według DPS/HPS. Twoje party jest numerowane jako pierwsze w Aurum."));
+                "Skład i miejsca z listy grupy. Wewnątrz party: kolejność według DPS/HPS. W raidzie 10-osobowym: miejsca 1–5 i 6–10."));
             return;
         }
         _partyColumnSignature = null;

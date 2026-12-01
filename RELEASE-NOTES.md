@@ -1,3 +1,10 @@
+# 0.2.20 — kolumny raidu według miejsc w składzie
+
+- Obsługa pojedynczej listy raidu o pojemności dziesięciu miejsc: Party 1 korzysta z miejsc 1–5, Party 2 z miejsc 6–10. Puste miejsca i zmiany kolejności DPS/HPS nie przenoszą graczy między kolumnami. Wymagana kompletna lista własnej grupy z bieżącej instancji; nieobsługiwane warianty zachowują opis Ranking.
+- Podział działa także przy mniej niż sześciu aktywnych uczestnikach oraz wtedy, gdy właściciel licznika nie ma obrażeń ani leczenia w pomiarze. Numer Party 2 pozostaje zachowany, gdy tylko ta część składu ma wyniki.
+- Historia wersji 2 wykorzystuje zapisane miejsca i skład. Starsze wpisy bez składu nadal nie otrzymują wymyślonych party. Zachowany odczyt uczestników, CP, energia, wygląd i blokada kliknięć.
+- 537 testów; scenariusze obejmują dekodowanie dziesięciu miejsc i wakatów, zapis/odczyt historii, zmianę party, nieobecny wpis właściciela, zmiany rankingu, identyczne nazwy z różnych serwerów i odrzucanie niekompletnych lub obcych list. Podgląd WPF sprawdzony w dziewięciu rozmiarach oraz dla obu trybów pomiaru. Zgodność zakresów miejsc z podgrupami widocznymi w grze wymaga porównania w raidzie.
+
 # 0.2.19 — ciągły pomiar na manekinach
 
 - Cele oznaczone w katalogu jako manekiny nie kończą pomiaru po komunikacie śmierci, zerowym HP, odnowieniu HP ani wyjściu celu z walki. Kolejne uderzenia i DoT pozostają w tej samej sesji, również po zastąpieniu obiektu nowym rozpoznanym manekinem.

@@ -1,41 +1,51 @@
 # Party membership and raid layout
 
-The earlier meter columns were chunks of the damage ranking, not raid subgroups.
-From 0.2.17, validated separate party rosters can provide the column membership.
-The compact-width improvement remains, but does not establish membership.
+Columns are based on saved roster identities and positions, independently of
+DPS/HPS sorting. The meter's combat-eligibility rules remain unchanged.
 
-## Evidence and limits
+## Supported roster variants
 
-The existing 02 97 reader now retains the documented party key, capacity,
-instance id and each member's one-based slot. The field positions are consistent
-with the already credited A2Tools-DPS-Meter stream_processor.rs at commit
-a9c18e035f7258f91d9f63e86b76ba532f203387. A slot in a flat force roster does not
-prove a subgroup: no slot/5 formula is used.
+The existing 02 97 reader retains the group key, capacity, instance id and each
+member's one-based slot. Field positions follow the already credited
+A2Tools-DPS-Meter stream_processor.rs at commit
+a9c18e035f7258f91d9f63e86b76ba532f203387.
 
-Grouping requires a confirmed own-party key and a complete, validated separate
-party roster of at most five slots. Other party records must belong to the same
-instance. Conflicting records, ambiguous serverless names, malformed slots and
-incomplete lists do not manufacture a party assignment. A flat 10/12-member list
-does not identify the subgroups and remains an explicit ranking fallback.
-This evidence is display-only and does not authorize additional DPS participants.
+From 0.2.20, a complete ten-position roster belonging to the confirmed own group
+and current dungeon is partitioned by its original positions: 1–5 in Party 1,
+6–10 in Party 2. Vacancies are retained as gaps, not removed before partitioning.
+The second partition retains its number even when the first has no combat rows.
+This handles the single-list variant that the former five-person-only validator
+rejected. The correspondence of these ranges to the game's displayed subgroups
+must still be checked in a raid; positions themselves are received facts.
 
-Party numbering is local to Aurum: the own party is displayed first. The number
-does not claim to be a decoded subgroup index. DPS/HPS sorts players within their
-party; it never chooses their party. Unassigned players are explicitly labelled.
+Separate party rosters of at most five positions remain supported. Other party
+keys must belong to the same instance and not overlap the own party. For this
+variant numbering is local, with the own party first. Unsupported capacities,
+incomplete lists, malformed/duplicate slots and ambiguous identities retain the
+explicit Ranking/unassigned fallback. Serverless names match only if unique.
+
+OwnPartyKey is confirmed by GroupMembership independently of combat results.
+The owner does not have to deal damage or healing to enable the layout. With no
+owner combat row, ten-position partitioning still works, without claiming which
+partition is the owner's. Sorting only changes the order inside each partition.
+The UI uses membership even with fewer than six active players across parties.
 
 ## History and diagnostics
 
-Fight-record version 2 saves instance id, confirmed own-party key and relevant
-rosters with the encounter. Finished fights do not consult the current party.
-Version 1 history still loads, but has no recoverable subgroup membership; its
-columns are labelled Ranking. No old results are rewritten or inferred from DPS.
+Fight-record version 2 saves instance id, confirmed own-group key and relevant
+rosters with the encounter. It can therefore use the supported position rules
+when opened again, without rewriting the saved results. Finished fights never
+consult the current group. Version 1 history still loads, but has no recoverable
+membership evidence; its columns remain Ranking.
 
-The local `raid-rosters.jsonl` captures only validated roster records, including
-those nested in bundles, with a bounded raw prefix for protocol verification.
-It uses a background writer, a bounded queue and two rotating files of about 1 MiB
-each. It lives in DesktopCompanionData and is not included in releases or uploaded.
-`session-status.json` reports observed rosters, saved rosters and confirmed parties.
+The local raid-rosters.jsonl captures validated roster records, including nested
+bundles, with a bounded raw prefix for protocol verification. Its background
+writer uses a bounded queue and two rotating files of about 1 MiB each. It lives
+in DesktopCompanionData and is not included in releases or uploaded.
+session-status.json reports observed rosters, saved rosters and layout parties.
 
-The interpretation of the current client's raid packets still requires a live
-two-party comparison. Separate party rosters may be sufficient; a unified roster
-without verified subgroup evidence cannot be displayed as confirmed Party 1/2.
+Tests cover both roster variants, vacancies at the boundary, absent owner
+results, fewer active participants, swapped slots, changed DPS order, duplicate
+names across servers, history serialization and invalid/foreign records. A
+synthetic wire-to-history scenario exercises the existing decoder without real
+player data or captured packets in the repository.
